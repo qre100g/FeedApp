@@ -7,24 +7,28 @@
 
 import EssentialFeed
 import EssentialFeediOS
+import Combine
 
 final class FeedLoaderPresentationAdapter: FeedViewControllerDelegate {
-    private let loader: FeedLoader
+    private let loader: () -> FeedLoader.Publisher
     var presenter: FeedPresenter?
+    private var cancellable: AnyCancellable?
     
-    init(loader: FeedLoader) {
+    init(loader: @escaping () -> FeedLoader.Publisher) {
         self.loader = loader
     }
     
     func didRequestFeedRefresh() {
         presenter?.didStartLoadingFeed()
-        loader.load { [weak presenter] result in
-            switch result {
-            case .success(let feed):
-                presenter?.didFinishLoadingFeed(with: feed)
-            case .failure(let error):
-                presenter?.didFinishLoadingFeed(with: error)
+        
+        cancellable = loader()
+            .sink { [weak self] completion in
+                switch completion {
+                    case .finished: break
+                    case let .failure(error): self?.presenter?.didFinishLoadingFeed(with: error)
+                }
+            } receiveValue: { [weak self] feed in
+                self?.presenter?.didFinishLoadingFeed(with: feed)
             }
-        }
     }
 }

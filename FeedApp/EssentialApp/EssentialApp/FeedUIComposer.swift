@@ -8,16 +8,18 @@
 import UIKit
 import EssentialFeed
 import EssentialFeediOS
+import Combine
 
 public final class FeedUIComposer {
     private init() {}
     
     public static func feedComposedWith(
-        feedLoader: FeedLoader,
+        feedLoader: @escaping () -> FeedLoader.Publisher,
         imageLoader: FeedImageDataLoader
     ) -> FeedViewController {
+        
         let presentationAdapter = FeedLoaderPresentationAdapter(
-            loader: MainQueueDispatchDecorator(decoratee: feedLoader)
+            loader: { feedLoader().dispatchOnMainQueue() }
         )
         
         let feedController = makeFeedViewController(delegate: presentationAdapter, title: FeedPresenter.title)
