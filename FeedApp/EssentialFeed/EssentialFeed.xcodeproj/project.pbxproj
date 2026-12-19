@@ -285,6 +285,8 @@
 		080EDEF321B6DA7E00813479 /* EssentialFeed */ = {
 			isa = PBXGroup;
 			children = (
+				620C134330D6EA08007EFF53 /* Shared API Infra */,
+				620C134230D6E9C5007EFF53 /* Shared API */,
 				62E8E0D93013FBEF0014856C /* Feed Presentation */,
 				627C4D9E2FE4852200627A62 /* Feed Cache */,
 				6248EA822FDD83AE00010959 /* Feed API */,
@@ -297,6 +299,7 @@
 		080EDEFE21B6DA7E00813479 /* EssentialFeedTests */ = {
 			isa = PBXGroup;
 			children = (
+				620C134430D6EA2A007EFF53 /* Shared API Infra */,
 				62E8E0D43013F1980014856C /* Feed Presentation */,
 				62D581E72FDEA43700D0031F /* Helpers */,
 				080EDF0121B6DA7E00813479 /* Info.plist */,
@@ -318,6 +321,31 @@
 				623F1947301527FB00F26027 /* FeedImageDataLoader.swift */,
 			);
 			path = "Feed Feature";
+			sourceTree = "<group>";
+		};
+		620C134230D6E9C5007EFF53 /* Shared API */ = {
+			isa = PBXGroup;
+			children = (
+				6248EA7E2FDD835A00010959 /* HTTPClient.swift */,
+			);
+			path = "Shared API";
+			sourceTree = "<group>";
+		};
+		620C134330D6EA08007EFF53 /* Shared API Infra */ = {
+			isa = PBXGroup;
+			children = (
+				62D581EB2FDEA56200D0031F /* URLSessionHTTPClient.swift */,
+			);
+			path = "Shared API Infra";
+			sourceTree = "<group>";
+		};
+		620C134430D6EA2A007EFF53 /* Shared API Infra */ = {
+			isa = PBXGroup;
+			children = (
+				628B3E7230164DEF00B7386F /* Helpers */,
+				62EB8D6F2FDDDDDD00940DB5 /* URLSessionHTTPClientTests.swift */,
+			);
+			path = "Shared API Infra";
 			sourceTree = "<group>";
 		};
 		623DA2162FF06B5D00F327EA /* Frameworks */ = {
@@ -342,13 +370,11 @@
 			children = (
 				628B3E6F30164D1D00B7386F /* Helpers */,
 				628B3E6D3016447000B7386F /* RemoteFeedImageDataLoader.swift */,
-				62D581EB2FDEA56200D0031F /* URLSessionHTTPClient.swift */,
 				6248EA802FDD838900010959 /* FeedItemMapper.swift */,
 				620C133E30D6D4BA007EFF53 /* ImageCommentsMapper.swift */,
 				62C3D8862FE71E540072E02D /* RemoteFeedItem.swift */,
 				628EDA0A2FBCE61C001FFC9F /* RemoteFeedLoader.swift */,
 				620C133C30D6D489007EFF53 /* RemoteImageCommentsLoader.swift */,
-				6248EA7E2FDD835A00010959 /* HTTPClient.swift */,
 			);
 			path = "Feed API";
 			sourceTree = "<group>";
@@ -356,8 +382,6 @@
 		6248EA832FDD8AE500010959 /* Feed API */ = {
 			isa = PBXGroup;
 			children = (
-				628B3E7230164DEF00B7386F /* Helpers */,
-				62EB8D6F2FDDDDDD00940DB5 /* URLSessionHTTPClientTests.swift */,
 				628EDA082FBCE5DC001FFC9F /* LoadFeedFromRemoteUseCaseTests.swift */,
 				623F19873015F1A800F26027 /* LoadFeedImageDataFromRemoteUseCaseTests.swift */,
 				620C133A30D6D3BC007EFF53 /* LoadFeedImageCommentsFromRemoteUseCaseTests.swift */,
