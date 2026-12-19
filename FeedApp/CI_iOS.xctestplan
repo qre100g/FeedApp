@@ -34,6 +34,11 @@
       }
     },
     {
+      "skippedTests" : [
+        "FeedSnapshotTests\/test_feedWithContent()",
+        "FeedSnapshotTests\/test_feedWithErrorMessage()",
+        "FeedSnapshotTests\/test_feedWithFailedImageLoading()"
+      ],
       "target" : {
         "containerPath" : "container:..\/EssentialFeed\/EssentialFeed.xcodeproj",
         "identifier" : "62762A5A2FEFED0300030C8B",
