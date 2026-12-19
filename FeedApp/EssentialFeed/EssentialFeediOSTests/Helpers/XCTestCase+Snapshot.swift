@@ -46,6 +46,8 @@ extension XCTestCase {
             try FileManager.default.createDirectory(at: snapshotURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             
             try snapshotData?.write(to: snapshotURL)
+            
+            XCTFail("Successfully added snapshots, use assert", file: file, line: line)
         } catch {
             XCTFail("Failed to record snapshot with error: \(error)", file: file, line: line)
         }
