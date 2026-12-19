@@ -11,7 +11,7 @@ import EssentialFeed
 
 final class LoadFeedImageCommentsFromRemoteUseCaseTests: XCTestCase {
     
-    func test_init_doesNotRequestFeed() {
+    func test_init_doesNotRequestDateFromURL() {
         let (_, client) = makeSUT()
         
         XCTAssertTrue(client.requestedURLs.isEmpty)
@@ -35,10 +35,10 @@ final class LoadFeedImageCommentsFromRemoteUseCaseTests: XCTestCase {
         }
     }
     
-    func test_load_deliversErrorOnNon200HTTPClientResponse() {
+    func test_load_deliversErrorOnNon2xxHTTPClientResponse() {
         let (sut, client) = makeSUT()
 
-        let samples = [199, 201, 300, 400, 500]
+        let samples = [199, 300, 400, 500]
         let data = makeJSON([])
         samples.enumerated().forEach { index, code in
             expect(sut, toCompleteWithResult: failure(.invalidData)) {
@@ -47,21 +47,28 @@ final class LoadFeedImageCommentsFromRemoteUseCaseTests: XCTestCase {
         }
     }
     
-    func test_load_deliversErrorOn200HTTPResponseWithInvalidJSONData() {
+    func test_load_deliversErrorOn2xxHTTPResponseWithInvalidJSONData() {
         let (sut, client) = makeSUT()
         
-        expect(sut, toCompleteWithResult: failure(.invalidData)) {
-            let invalidJSON = Data("invalid json".utf8)
-            client.complete(withStatusCode: 200, data: invalidJSON)
+        let samples = [200, 201, 250, 299]
+        let invalidJSON = Data("invalid json".utf8)
+        samples.enumerated().forEach { index, code in
+            expect(sut, toCompleteWithResult: failure(.invalidData)) {
+                client.complete(withStatusCode: code, data: invalidJSON, at: index)
+            }
         }
     }
     
-    func test_load_deliversEmptyItemsOn200HTTPResponseWithValidEmptyJSONData() {
+    func test_load_deliversEmptyItemsOn2xxHTTPResponseWithValidEmptyJSONData() {
         let (sut, client) = makeSUT()
         
         let validEmptyJSON = makeJSON([])
-        expect(sut, toCompleteWithResult: .success([])) {
-            client.complete(withStatusCode: 200, data: validEmptyJSON)
+        
+        let samples = [200, 201, 250, 299]
+        samples.enumerated().forEach { index, code in
+            expect(sut, toCompleteWithResult: .success([])) {
+                client.complete(withStatusCode: code, data: validEmptyJSON, at: index)
+            }
         }
     }
     
@@ -81,9 +88,9 @@ final class LoadFeedImageCommentsFromRemoteUseCaseTests: XCTestCase {
     func test_load_doesNotDeliverResultsOnSUTDeallocation() {
         let client = HTTPClientSpy()
         
-        var sut: RemoteFeedLoader? = RemoteFeedLoader(url: URL(string: "https://a-url.com")!, client: client)
+        var sut: RemoteImageCommentsLoader? = RemoteImageCommentsLoader(url: URL(string: "https://a-url.com")!, client: client)
         
-        var capturedResults = [RemoteFeedLoader.Result]()
+        var capturedResults = [RemoteImageCommentsLoader.Result]()
         sut?.load() { capturedResults.append($0) }
         
         sut = nil

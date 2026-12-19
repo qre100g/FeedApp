@@ -15,12 +15,16 @@ struct ImageCommentsMapper {
     
     static func map(data: Data, from response: HTTPURLResponse) throws -> [RemoteFeedItem] {
         guard
-            response.isOK,
+            isOK(response),
             let items = try? JSONDecoder().decode(Root.self, from: data).items
         else {
             throw RemoteImageCommentsLoader.Error.invalidData
         }
 
         return items
+    }
+    
+    private static func isOK(_ response: HTTPURLResponse) -> Bool {
+        (200...299).contains(response.statusCode)
     }
 }
