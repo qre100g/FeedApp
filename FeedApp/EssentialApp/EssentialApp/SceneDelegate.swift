@@ -33,6 +33,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         return RemoteFeedLoader(url: remoteURL, client: httpClient)
     }()
     
+    private lazy var remoteFeedImageDataLoader: RemoteFeedImageDataLoader = {
+        RemoteFeedImageDataLoader(client: httpClient)
+    }()
+    
+    private lazy var localImageLoader: LocalFeedImageDataLoader = {
+        LocalFeedImageDataLoader(store: store)
+    }()
+    
     convenience init(httpClient: HTTPClient, store: FeedStore & FeedImageDataStore) {
         self.init()
         self.httpClient = httpClient
@@ -52,19 +60,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
     
     func configureWindow() {
-        let remoteImageLoader = RemoteFeedImageDataLoader(client: httpClient)
-        
-        let localImageLoader = LocalFeedImageDataLoader(store: store)
-                
         let feedViewController = FeedUIComposer.feedComposedWith(
             feedLoader: makeRemoteFeedLoaderWithFallback,
-            imageLoader: FeedImageDataLoaderWithFallbackComposite(
-                primary: localImageLoader,
-                fallback: FeedImageDataLoaderCacheDecorator(
-                    decoratee: remoteImageLoader,
-                    cache: localImageLoader
-                )
-            )
+            imageLoader: makeFeedImageDataLoaderWithFallback
         )
         
         window?.rootViewController = UINavigationController(rootViewController: feedViewController)
@@ -76,6 +74,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             .loadPublisher()
             .saveToCache(cache: localFeedLoader)
             .fallback(to: localFeedLoader.loadPublisher)
+    }
+    
+    private func makeFeedImageDataLoaderWithFallback(url: URL) -> AnyPublisher<Data, Error> {
+        return localImageLoader
+            .loadPublisher(for: url)
+            .fallback(to: remoteFeedImageDataLoader.loadPublisher, for: url)
+            .saveToCache(cache: localImageLoader, for: url)
     }
 
 }
@@ -92,11 +97,34 @@ public extension FeedLoader {
     }
 }
 
+public extension FeedImageDataLoader {
+    typealias Publisher = AnyPublisher<Data, Error>
+    
+    func loadPublisher(for url: URL) -> Publisher {
+        var task: FeedImageDataLoaderTask?
+        return Deferred {
+            Future { completion in
+                task = self.loadImageData(from: url, completion: completion)
+            }
+            .handleEvents(receiveCancel: task?.cancel)
+        }
+        .eraseToAnyPublisher()
+    }
+}
+
 
 extension Publisher where Output == [FeedImage] {
     func saveToCache(cache: FeedCache) -> AnyPublisher<Output, Failure> {
         handleEvents(receiveOutput: { feed in
             cache.saveIgnoreResult(feed)
+        }).eraseToAnyPublisher()
+    }
+}
+
+extension Publisher where Output == Data {
+    func saveToCache(cache: FeedImageDataCache, for url: URL) -> AnyPublisher<Output, Failure> {
+        handleEvents(receiveOutput: { data in
+            cache.saveIgnoringResult(data, for: url)
         }).eraseToAnyPublisher()
     }
 }
@@ -107,9 +135,21 @@ private extension FeedCache {
     }
 }
 
+extension FeedImageDataCache {
+    func saveIgnoringResult(_ data: Data, for url: URL) {
+        save(data, for: url) { _ in }
+    }
+}
+
 extension Publisher {
     func fallback(to loader: @escaping () -> AnyPublisher<Output, Failure>) -> AnyPublisher<Output, Failure> {
         self.catch { _ in loader() }.eraseToAnyPublisher()
+    }
+}
+
+extension Publisher {
+    func fallback(to loader: @escaping (URL) -> AnyPublisher<Output, Failure>, for url: URL) -> AnyPublisher<Output, Failure> {
+        self.catch { _ in loader(url) }.eraseToAnyPublisher()
     }
 }
 
