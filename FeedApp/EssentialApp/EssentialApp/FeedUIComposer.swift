@@ -10,9 +10,7 @@ import EssentialFeed
 import EssentialFeediOS
 import Combine
 
-public final class FeedUIComposer {
-    private init() {}
-    
+public enum FeedUIComposer {
     public static func feedComposedWith(
         feedLoader: @escaping () -> FeedLoader.Publisher,
         imageLoader: @escaping (URL) -> FeedImageDataLoader.Publisher
