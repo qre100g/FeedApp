@@ -29,17 +29,19 @@ final class FeedImageDataLoaderPresentationAdapter<
         let model = self.model
         presenter?.didStartImageLoadingData(for: model)
         
-        cancellable = imageLoader(model.url).sink { [weak self] result in
-            switch result {
-            case let .failure(error):
-                self?.presenter?.didFinishLoadingImageData(with: error, for: model)
-            default:
-                break
+        cancellable = imageLoader(model.url)
+            .dispatchOnMainQueue()
+            .sink { [weak self] result in
+                switch result {
+                case let .failure(error):
+                    self?.presenter?.didFinishLoadingImageData(with: error, for: model)
+                default:
+                    break
+                }
+            } receiveValue: { [weak self] data in
+                self?.presenter?.didFinishLoadingImageData(with: data, for: model)
+                
             }
-        } receiveValue: { [weak self] data in
-            self?.presenter?.didFinishLoadingImageData(with: data, for: model)
-            
-        }
     }
     
     func didCancelImageRequest() {

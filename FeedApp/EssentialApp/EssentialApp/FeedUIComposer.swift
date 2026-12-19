@@ -18,15 +18,12 @@ public final class FeedUIComposer {
         imageLoader: @escaping (URL) -> FeedImageDataLoader.Publisher
     ) -> FeedViewController {
         
-        let presentationAdapter = FeedLoaderPresentationAdapter(
-            loader: { feedLoader().dispatchOnMainQueue() }
-        )
+        let presentationAdapter = FeedLoaderPresentationAdapter(loader: feedLoader)
         
         let feedController = makeFeedViewController(delegate: presentationAdapter, title: FeedPresenter.title)
         
         let presenter = FeedPresenter(
-            feedView: FeedViewAdapter(controller: feedController, loader: { url in imageLoader(url).dispatchOnMainQueue()
-            }),
+            feedView: FeedViewAdapter(controller: feedController, loader: imageLoader),
             loadingView: WeakRefVirtualProxy(feedController),
             errorView: WeakRefVirtualProxy(feedController)
         )

@@ -22,6 +22,7 @@ final class FeedLoaderPresentationAdapter: FeedViewControllerDelegate {
         presenter?.didStartLoadingFeed()
         
         cancellable = loader()
+            .dispatchOnMainQueue()
             .sink { [weak self] completion in
                 switch completion {
                     case .finished: break
