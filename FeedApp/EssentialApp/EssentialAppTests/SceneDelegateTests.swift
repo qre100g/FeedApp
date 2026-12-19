@@ -21,7 +21,7 @@ final class SceneDelegateTests: XCTestCase {
         XCTAssertEqual(window.makeVisibleCallCount, 1, "Visible call count - \(window.makeVisibleCallCount) ")
     }
     
-    func test_sceneWillConnectToSession_configuresRootViewController() {
+    func test_configureWindow_configuresRootViewController() {
         let sut = SceneDelegate()
         sut.window = UIWindow()
         
