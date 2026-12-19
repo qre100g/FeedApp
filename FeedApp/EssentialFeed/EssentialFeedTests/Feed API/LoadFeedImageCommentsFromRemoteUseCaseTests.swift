@@ -75,13 +75,16 @@ final class LoadFeedImageCommentsFromRemoteUseCaseTests: XCTestCase {
     func test_load_deliversItemsOnValidJSONData() {
         let (sut, client) = makeSUT()
         
-        let item1 = makeItem(id: UUID(), description: "a description", location: "a location", imageURL: URL(string: "https://a-url.com")!)
+        let comment1 = makeComment(id: UUID(), message: "a message", createdAt: (Date(timeIntervalSince1970: 1598627222), "2020-08-28T15:07:02+00:00"), username: "a username")
         
-        let item2 = makeItem(id: UUID(), imageURL: URL(string: "https://a-url.com")!)
+        let comment2 = makeComment(id: UUID(), message: "another message", createdAt: (Date(timeIntervalSince1970: 1577881882), "2020-01-01T12:31:22+00:00"), username: "another username")
         
-        let json = makeJSON([item1.json, item2.json])
-        expect(sut, toCompleteWithResult: .success([item1.model, item2.model])) {
-            client.complete(withStatusCode: 200, data: json)
+        let json = makeJSON([comment1.json, comment2.json])
+        let samples = [200, 201, 250, 299]
+        samples.enumerated().forEach { index, code in
+            expect(sut, toCompleteWithResult: .success([comment1.model, comment2.model])) {
+                client.complete(withStatusCode: code, data: json, at: index)
+            }
         }
     }
     
@@ -142,19 +145,21 @@ final class LoadFeedImageCommentsFromRemoteUseCaseTests: XCTestCase {
         .failure(error)
     }
     
-    private func makeItem(
+    private func makeComment(
         id: UUID,
-        description: String? = nil,
-        location: String? = nil,
-        imageURL: URL
-    ) -> (model: FeedImage, json: [String: Any]) {
-        let model = FeedImage(id: id, description: description, location: location, url: imageURL)
-        let json = [
+        message: String,
+        createdAt: (date: Date, isoString: String),
+        username: String
+    ) -> (model: ImageComment, json: [String: Any]) {
+        let model = ImageComment(id: id, message: message, createdAt: createdAt.date, username: username)
+        let json: [String: Any] = [
             "id": id.uuidString,
-            "description": description,
-            "location": location,
-            "image": imageURL.absoluteString
-        ].compactMapValues { $0 }
+            "message": message,
+            "created_at": createdAt.isoString,
+            "user": [
+                "username": username
+            ]
+        ]
         
         return (model, json)
     }

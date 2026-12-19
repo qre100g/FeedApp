@@ -7,7 +7,7 @@
 
 import Foundation
 
-public class RemoteImageCommentsLoader: FeedLoader {
+public class RemoteImageCommentsLoader {
     let client: HTTPClient
     let url: URL
     
@@ -16,7 +16,7 @@ public class RemoteImageCommentsLoader: FeedLoader {
         case invalidData
     }
     
-    public typealias Result = FeedLoader.Result
+    public typealias Result = Swift.Result<[ImageComment], Swift.Error>
     
     public init(url: URL, client: HTTPClient) {
         self.url = url
@@ -46,10 +46,10 @@ public class RemoteImageCommentsLoader: FeedLoader {
     }
 }
 
-private extension Array where Element == RemoteFeedItem {
-    func toModels() -> [FeedImage] {
+private extension Array where Element == RemoteImageCommentItem {
+    func toModels() -> [ImageComment] {
         map {
-            FeedImage(id: $0.id, description: $0.description, location: $0.location, url: $0.image)
+            ImageComment(id: $0.id, message: $0.message, createdAt: $0.created_at, username: $0.user.username)
         }
     }
 }
