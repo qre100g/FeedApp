@@ -285,6 +285,7 @@
 		080EDEF321B6DA7E00813479 /* EssentialFeed */ = {
 			isa = PBXGroup;
 			children = (
+				620C134530D6EA9D007EFF53 /* ImageComments API */,
 				620C134330D6EA08007EFF53 /* Shared API Infra */,
 				620C134230D6E9C5007EFF53 /* Shared API */,
 				62E8E0D93013FBEF0014856C /* Feed Presentation */,
@@ -299,6 +300,7 @@
 		080EDEFE21B6DA7E00813479 /* EssentialFeedTests */ = {
 			isa = PBXGroup;
 			children = (
+				620C134630D6EABE007EFF53 /* ImageComments API */,
 				620C134430D6EA2A007EFF53 /* Shared API Infra */,
 				62E8E0D43013F1980014856C /* Feed Presentation */,
 				62D581E72FDEA43700D0031F /* Helpers */,
@@ -348,6 +350,23 @@
 			path = "Shared API Infra";
 			sourceTree = "<group>";
 		};
+		620C134530D6EA9D007EFF53 /* ImageComments API */ = {
+			isa = PBXGroup;
+			children = (
+				620C133E30D6D4BA007EFF53 /* ImageCommentsMapper.swift */,
+				620C133C30D6D489007EFF53 /* RemoteImageCommentsLoader.swift */,
+			);
+			path = "ImageComments API";
+			sourceTree = "<group>";
+		};
+		620C134630D6EABE007EFF53 /* ImageComments API */ = {
+			isa = PBXGroup;
+			children = (
+				620C133A30D6D3BC007EFF53 /* LoadFeedImageCommentsFromRemoteUseCaseTests.swift */,
+			);
+			path = "ImageComments API";
+			sourceTree = "<group>";
+		};
 		623DA2162FF06B5D00F327EA /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -371,10 +390,8 @@
 				628B3E6F30164D1D00B7386F /* Helpers */,
 				628B3E6D3016447000B7386F /* RemoteFeedImageDataLoader.swift */,
 				6248EA802FDD838900010959 /* FeedItemMapper.swift */,
-				620C133E30D6D4BA007EFF53 /* ImageCommentsMapper.swift */,
 				62C3D8862FE71E540072E02D /* RemoteFeedItem.swift */,
 				628EDA0A2FBCE61C001FFC9F /* RemoteFeedLoader.swift */,
-				620C133C30D6D489007EFF53 /* RemoteImageCommentsLoader.swift */,
 			);
 			path = "Feed API";
 			sourceTree = "<group>";
@@ -384,7 +401,6 @@
 			children = (
 				628EDA082FBCE5DC001FFC9F /* LoadFeedFromRemoteUseCaseTests.swift */,
 				623F19873015F1A800F26027 /* LoadFeedImageDataFromRemoteUseCaseTests.swift */,
-				620C133A30D6D3BC007EFF53 /* LoadFeedImageCommentsFromRemoteUseCaseTests.swift */,
 			);
 			path = "Feed API";
 			sourceTree = "<group>";
