@@ -11,6 +11,16 @@ import EssentialFeediOS
 
 final class SceneDelegateTests: XCTestCase {
     
+    func test_configureWindow_setsWindowAsKeyAndVisible() {
+        let sut = SceneDelegate()
+        let window = UIWindowSpy()
+        sut.window = window
+        
+        sut.configureWindow()
+        
+        XCTAssertEqual(window.makeVisibleCallCount, 1, "Visible call count - \(window.makeVisibleCallCount) ")
+    }
+    
     func test_sceneWillConnectToSession_configuresRootViewController() {
         let sut = SceneDelegate()
         sut.window = UIWindow()
@@ -25,4 +35,12 @@ final class SceneDelegateTests: XCTestCase {
         XCTAssertTrue(topViewController is FeedViewController, "Expected a FeedViewController as top view controller, got \(String(describing: topViewController)) instead")
     }
     
+}
+
+private class UIWindowSpy: UIWindow {
+    var makeVisibleCallCount: Int = 0
+    
+    override func makeKeyAndVisible() {
+        makeVisibleCallCount += 1
+    }
 }
