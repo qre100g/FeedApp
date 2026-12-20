@@ -7,24 +7,28 @@
 
 import Foundation
 
-struct RemoteImageCommentItem: Decodable {
-    let id: UUID
-    let message: String
-    let created_at: Date
-    let user: User
-}
-
-struct User: Decodable {
-    let username: String
-}
-
 struct ImageCommentsMapper {
     
     private struct Root: Decodable {
         var items: [RemoteImageCommentItem]
     }
     
-    static func map(data: Data, from response: HTTPURLResponse) throws -> [RemoteImageCommentItem] {
+    private struct RemoteImageCommentItem: Decodable {
+        let id: UUID
+        let message: String
+        let created_at: Date
+        let user: User
+        
+        var imageComment: ImageComment {
+            ImageComment(id: id, message: message, createdAt: created_at, username: user.username)
+        }
+    }
+
+    private struct User: Decodable {
+        let username: String
+    }
+    
+    static func map(data: Data, from response: HTTPURLResponse) throws -> [ImageComment] {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         guard
@@ -34,7 +38,7 @@ struct ImageCommentsMapper {
             throw RemoteImageCommentsLoader.Error.invalidData
         }
 
-        return items
+        return items.map { $0.imageComment }
     }
     
     private static func isOK(_ response: HTTPURLResponse) -> Bool {

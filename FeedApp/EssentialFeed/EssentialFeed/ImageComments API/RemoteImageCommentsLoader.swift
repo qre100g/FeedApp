@@ -38,18 +38,9 @@ public class RemoteImageCommentsLoader {
     
     private static func map(data: Data, from response: HTTPURLResponse) -> Result {
         do {
-            let items = try ImageCommentsMapper.map(data: data, from: response)
-            return .success(items.toModels())
+            return .success(try ImageCommentsMapper.map(data: data, from: response))
         } catch {
             return .failure(error)
-        }
-    }
-}
-
-private extension Array where Element == RemoteImageCommentItem {
-    func toModels() -> [ImageComment] {
-        map {
-            ImageComment(id: $0.id, message: $0.message, createdAt: $0.created_at, username: $0.user.username)
         }
     }
 }
