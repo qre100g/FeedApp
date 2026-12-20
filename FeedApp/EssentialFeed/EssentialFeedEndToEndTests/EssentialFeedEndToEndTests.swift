@@ -42,11 +42,11 @@ class EssentialFeedEndToEndTests: XCTestCase {
     
     // MARK: - Helpers
     
-    func getFeedResult(file: StaticString = #filePath, line: UInt = #line) -> FeedLoader.Result? {
+    func getFeedResult(file: StaticString = #filePath, line: UInt = #line) -> Result<[FeedImage], Error>? {
         let client = ephemeralClient()
         trackMemoryLeaks(client, file: file, line: line)
         
-        var receivedResult: FeedLoader.Result?
+        var receivedResult: Result<[FeedImage], Error>?
         let exp = expectation(description: "Wait for load completion")
         let _ = client.get(from: feedTestServerURL) { result in
             receivedResult = result.flatMap({ (data, response) in
