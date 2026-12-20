@@ -30,11 +30,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         LocalFeedLoader(store: store, currentDate: Date.init)
     }()
     
-    private lazy var remoteFeedLoader: RemoteFeedLoader = {
-        let remoteURL = URL(string: "https://ile-api.essentialdeveloper.com/essential-feed/v1/feed")!
-        return RemoteFeedLoader(url: remoteURL, client: httpClient)
-    }()
-    
     private lazy var remoteFeedImageDataLoader: RemoteFeedImageDataLoader = {
         RemoteFeedImageDataLoader(client: httpClient)
     }()
@@ -72,8 +67,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
     
     private func makeRemoteFeedLoaderWithFallback() -> AnyPublisher<[FeedImage], Error> {
-        return remoteFeedLoader
-            .loadPublisher()
+        let remoteURL = URL(string: "https://ile-api.essentialdeveloper.com/essential-feed/v1/feed")!
+        
+        return httpClient
+            .getPublisher(for: remoteURL)
+            .tryMap(FeedItemsMapper.map)
             .saveToCache(cache: localFeedLoader)
             .fallback(to: localFeedLoader.loadPublisher)
     }
@@ -87,7 +85,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 }
 
-
 extension RemoteFeedLoader {
     convenience init(url: URL, client: HTTPClient) {
         self.init(url: url, client: client, mapper: FeedItemsMapper.map)
@@ -95,30 +92,3 @@ extension RemoteFeedLoader {
 }
 
 extension RemoteFeedLoader: @retroactive FeedLoader {}
-
-public extension FeedLoader {
-    typealias Publisher = AnyPublisher<[FeedImage], Error>
-    
-    func loadPublisher() -> Publisher {
-        Deferred {
-            Future { completion in
-                self.load(completion: completion)
-            }
-        }.eraseToAnyPublisher()
-    }
-}
-
-public extension FeedImageDataLoader {
-    typealias Publisher = AnyPublisher<Data, Error>
-    
-    func loadPublisher(for url: URL) -> Publisher {
-        var task: FeedImageDataLoaderTask?
-        return Deferred {
-            Future { completion in
-                task = self.loadImageData(from: url, completion: completion)
-            }
-            .handleEvents(receiveCancel: task?.cancel)
-        }
-        .eraseToAnyPublisher()
-    }
-}
