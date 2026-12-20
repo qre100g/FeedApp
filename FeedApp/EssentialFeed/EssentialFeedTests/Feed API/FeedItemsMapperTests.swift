@@ -49,12 +49,6 @@ class FeedItemsMapperTests: XCTestCase {
     
     // MARK: - Helpers
     
-    private func makeJSON(_ items: [[String: Any]]) -> Data {
-        let itemsJSON = ["items": items]
-        let jsonData = try! JSONSerialization.data(withJSONObject: itemsJSON)
-        return jsonData
-    }
-    
     private func makeItem(
         id: UUID,
         description: String? = nil,
@@ -72,10 +66,4 @@ class FeedItemsMapperTests: XCTestCase {
         return (model, json)
     }
     
-}
-
-extension HTTPURLResponse {
-    convenience init(code: Int) {
-        self.init(url: anyURL(), statusCode: code, httpVersion: nil, headerFields: nil)!
-    }
 }

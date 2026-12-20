@@ -109,10 +109,4 @@ final class ImageCommentsMapperTests: XCTestCase {
         
         return (model, json)
     }
-    
-    private func makeJSON(_ items: [[String: Any]]) -> Data {
-        let itemsJSON = ["items": items]
-        let jsonData = try! JSONSerialization.data(withJSONObject: itemsJSON)
-        return jsonData
-    }
 }

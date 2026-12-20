@@ -18,3 +18,18 @@ func anyURL() -> URL {
 func anyData() -> Data {
     Data("anyData".utf8)
 }
+
+func makeJSON(_ items: [[String: Any]]) -> Data {
+    let itemsJSON = ["items": items]
+    let jsonData = try! JSONSerialization.data(withJSONObject: itemsJSON)
+    return jsonData
+}
+
+
+extension HTTPURLResponse {
+    convenience init(code: Int) {
+        self.init(url: anyURL(), statusCode: code, httpVersion: nil, headerFields: nil)!
+    }
+}
+
+
