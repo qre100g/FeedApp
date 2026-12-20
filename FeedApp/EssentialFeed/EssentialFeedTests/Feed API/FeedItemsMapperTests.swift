@@ -1,5 +1,5 @@
 //
-//  FeedItemMapperTests.swift
+//  FeedItemsMapperTests.swift
 //  EssentialFeed
 //
 //  Created by Mukesh Kondreddy on 20/12/26.
@@ -8,7 +8,7 @@
 import XCTest
 import EssentialFeed
 
-class FeedItemMapperTests: XCTestCase {
+class FeedItemsMapperTests: XCTestCase {
     
     func test_map_throwsErrorOnNon200HTTPClientResponse() throws {
         let samples = [199, 201, 300, 400, 500]
@@ -16,7 +16,7 @@ class FeedItemMapperTests: XCTestCase {
         
         try samples.enumerated().forEach { index, code in
             XCTAssertThrowsError(
-                try FeedItemMapper.map(data: data, from: HTTPURLResponse(code: code)),
+                try FeedItemsMapper.map(data: data, from: HTTPURLResponse(code: code)),
                 "Expected to throw error for code - \(code)"
             )
         }
@@ -25,13 +25,13 @@ class FeedItemMapperTests: XCTestCase {
     func test_load_deliversErrorOn200HTTPResponseWithInvalidJSONData() {
         let invalidJSON = Data("invalid json".utf8)
         
-        XCTAssertThrowsError(try FeedItemMapper.map(data: invalidJSON, from: HTTPURLResponse(code: 200)))
+        XCTAssertThrowsError(try FeedItemsMapper.map(data: invalidJSON, from: HTTPURLResponse(code: 200)))
     }
     
     func test_load_deliversEmptyItemsOn200HTTPResponseWithValidEmptyJSONData() throws {
         let validEmptyJSON = makeJSON([])
         
-        let items = try FeedItemMapper.map(data: validEmptyJSON, from: HTTPURLResponse(code: 200))
+        let items = try FeedItemsMapper.map(data: validEmptyJSON, from: HTTPURLResponse(code: 200))
         XCTAssertEqual(items, [], "Expected empty items, instead got \(items)")
     }
     
@@ -41,7 +41,7 @@ class FeedItemMapperTests: XCTestCase {
         let expectedModels = [item1.model, item2.model]
         let json = makeJSON([item1.json, item2.json])
         
-        let receivedModels = try FeedItemMapper.map(data: json, from: HTTPURLResponse(code: 200))
+        let receivedModels = try FeedItemsMapper.map(data: json, from: HTTPURLResponse(code: 200))
         
         XCTAssertEqual(receivedModels, expectedModels, "Expected empty items, instead got \(expectedModels)")
     }

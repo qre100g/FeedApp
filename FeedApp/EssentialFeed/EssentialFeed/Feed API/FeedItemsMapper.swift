@@ -1,5 +1,5 @@
 //
-//  FeedItemMapper.swift
+//  FeedItemsMapper.swift
 //  EssentialFeed
 //
 //  Created by Mukesh Kondreddy on 13/06/26.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct FeedItemMapper {
+public struct FeedItemsMapper {
     
     private struct Root: Decodable {
         var items: [RemoteFeedItem]
