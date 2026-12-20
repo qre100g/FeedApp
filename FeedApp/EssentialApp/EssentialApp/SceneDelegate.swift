@@ -11,6 +11,8 @@ import EssentialFeed
 import EssentialFeediOS
 import Combine
 
+typealias RemoteFeedLoader = RemoteLoader<[FeedImage]>
+
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
@@ -83,6 +85,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             .saveToCache(cache: localImageLoader, for: url)
     }
 
+}
+
+
+extension RemoteFeedLoader {
+    convenience init(url: URL, client: HTTPClient) {
+        self.init(url: url, client: client, mapper: FeedItemsMapper.map)
+    }
 }
 
 extension RemoteFeedLoader: @retroactive FeedLoader {}

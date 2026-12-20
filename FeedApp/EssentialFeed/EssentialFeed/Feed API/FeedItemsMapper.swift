@@ -17,6 +17,10 @@ public struct FeedItemsMapper {
         }
     }
     
+    public enum Error: Swift.Error {
+        case invalidData
+    }
+    
     private struct RemoteFeedItem: Decodable {
         let id: UUID
         let description: String?
@@ -33,7 +37,7 @@ public struct FeedItemsMapper {
             response.isOK,
             let root = try? JSONDecoder().decode(Root.self, from: data)
         else {
-            throw RemoteFeedLoader.Error.invalidData
+            throw Error.invalidData
         }
 
         return root.feed
