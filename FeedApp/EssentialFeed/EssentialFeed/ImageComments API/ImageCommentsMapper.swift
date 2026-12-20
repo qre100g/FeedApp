@@ -32,6 +32,10 @@ public struct ImageCommentsMapper {
         let username: String
     }
     
+    public enum Error: Swift.Error {
+        case invalidData
+    }
+    
     public static func map(data: Data, from response: HTTPURLResponse) throws -> [ImageComment] {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
@@ -39,7 +43,7 @@ public struct ImageCommentsMapper {
             isOK(response),
             let root = try? decoder.decode(Root.self, from: data)
         else {
-            throw RemoteImageCommentsLoader.Error.invalidData
+            throw Error.invalidData
         }
 
         return root.comments

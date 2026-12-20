@@ -54,43 +54,6 @@ final class ImageCommentsMapperTests: XCTestCase {
     
     // MARK: - Private Helpers
     
-    private func makeSUT(
-        url: URL = URL(string: "https://example.com")!,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) -> (RemoteImageCommentsLoader, HTTPClientSpy) {
-        let client = HTTPClientSpy()
-        let sut = RemoteImageCommentsLoader(url: url, client: client)
-        trackMemoryLeaks(client, file: file, line: line)
-        trackMemoryLeaks(sut, file: file, line: line)
-        return (sut, client)
-    }
-    
-    private func expect(
-        _ sut: RemoteImageCommentsLoader,
-        toCompleteWithResult expectedResult: RemoteImageCommentsLoader.Result,
-        when action: @escaping () -> Void,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) {
-        let expectation = expectation(description: "Wait for load to complete")
-        sut.load() { result in
-            switch (expectedResult, result) {
-            case let (.success(expectedItems), .success(actualItems)):
-                XCTAssertEqual(expectedItems, actualItems, file: file, line: line)
-            case let (.failure(expectedError as RemoteImageCommentsLoader.Error), .failure(actualError as RemoteImageCommentsLoader.Error)):
-                XCTAssertEqual(expectedError, actualError)
-            default:
-                XCTFail("Expected result \(expectedResult) got \(result) instead.", file: file, line: line)
-            }
-            expectation.fulfill()
-        }
-        
-        action()
-        
-        wait(for: [expectation], timeout: 1.0)
-    }
-    
     private func makeComment(
         id: UUID,
         message: String,
