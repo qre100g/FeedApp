@@ -10,7 +10,7 @@ import EssentialFeed
 
 final class RemoteLoaderTests: XCTestCase {
 
-    func test_init_doesNotRequestFeed() {
+    func test_init_doesNotRequestDataFromURL() {
         let (_, client) = makeSUT()
         
         XCTAssertTrue(client.requestedURLs.isEmpty)
@@ -34,59 +34,35 @@ final class RemoteLoaderTests: XCTestCase {
         }
     }
     
-    func test_load_deliversErrorOnNon200HTTPClientResponse() {
-        let (sut, client) = makeSUT()
+    func test_load_deliversErrorOnMapperError() {
+        let (sut, client) = makeSUT(mapper: { _, _ in
+            throw anyNSError()
+        })
 
-        let samples = [199, 201, 300, 400, 500]
-        let data = makeJSON([])
-        samples.enumerated().forEach { index, code in
-            expect(sut, toCompleteWithResult: failure(.invalidData)) {
-                client.complete(withStatusCode: code, data: data, at: index)
-            }
-        }
-    }
-    
-    func test_load_deliversErrorOn200HTTPResponseWithInvalidJSONData() {
-        let (sut, client) = makeSUT()
-        
         expect(sut, toCompleteWithResult: failure(.invalidData)) {
-            let invalidJSON = Data("invalid json".utf8)
-            client.complete(withStatusCode: 200, data: invalidJSON)
+            client.complete(withStatusCode: 200, data: anyData())
         }
     }
     
-    func test_load_deliversEmptyItemsOn200HTTPResponseWithValidEmptyJSONData() {
-        let (sut, client) = makeSUT()
+    func test_load_deliversMappedResource() {
+        let resouce = "a message"
+        let (sut, client) = makeSUT(mapper: { data, _ in String(data: data, encoding: .utf8)! })
         
-        let validEmptyJSON = makeJSON([])
-        expect(sut, toCompleteWithResult: .success([])) {
-            client.complete(withStatusCode: 200, data: validEmptyJSON)
-        }
-    }
-    
-    func test_load_deliversItemsOnValidJSONData() {
-        let (sut, client) = makeSUT()
-        
-        let item1 = makeItem(id: UUID(), description: "a description", location: "a location", imageURL: URL(string: "https://a-url.com")!)
-        
-        let item2 = makeItem(id: UUID(), imageURL: URL(string: "https://a-url.com")!)
-        
-        let json = makeJSON([item1.json, item2.json])
-        expect(sut, toCompleteWithResult: .success([item1.model, item2.model])) {
-            client.complete(withStatusCode: 200, data: json)
+        expect(sut, toCompleteWithResult: .success(resouce)) {
+            client.complete(withStatusCode: 200, data: Data(resouce.utf8))
         }
     }
     
     func test_load_doesNotDeliverResultsOnSUTDeallocation() {
         let client = HTTPClientSpy()
         
-        var sut: RemoteLoader? = RemoteLoader(url: URL(string: "https://a-url.com")!, client: client)
+        var sut: RemoteLoader<String>? = RemoteLoader<String>(url: URL(string: "https://a-url.com")!, client: client, mapper: { _, _ in "any" })
         
-        var capturedResults = [RemoteLoader.Result]()
+        var capturedResults = [RemoteLoader<String>.Result]()
         sut?.load() { capturedResults.append($0) }
         
         sut = nil
-        client.complete(withStatusCode: 200, data: makeJSON([]))
+        client.complete(withStatusCode: 200, data: Data("any".utf8))
         
         XCTAssertTrue(capturedResults.isEmpty)
     }
@@ -95,19 +71,20 @@ final class RemoteLoaderTests: XCTestCase {
     
     private func makeSUT(
         url: URL = URL(string: "https://example.com")!,
+        mapper: @escaping RemoteLoader<String>.Mapper = {_, _ in "any" },
         file: StaticString = #filePath,
         line: UInt = #line
-    ) -> (RemoteLoader, HTTPClientSpy) {
+    ) -> (RemoteLoader<String>, HTTPClientSpy) {
         let client = HTTPClientSpy()
-        let sut = RemoteLoader(url: url, client: client)
+        let sut = RemoteLoader<String>(url: url, client: client, mapper: mapper)
         trackMemoryLeaks(client, file: file, line: line)
         trackMemoryLeaks(sut, file: file, line: line)
         return (sut, client)
     }
     
     private func expect(
-        _ sut: RemoteLoader,
-        toCompleteWithResult expectedResult: RemoteLoader.Result,
+        _ sut: RemoteLoader<String>,
+        toCompleteWithResult expectedResult: RemoteLoader<String>.Result,
         when action: @escaping () -> Void,
         file: StaticString = #filePath,
         line: UInt = #line
@@ -117,7 +94,7 @@ final class RemoteLoaderTests: XCTestCase {
             switch (expectedResult, result) {
             case let (.success(expectedItems), .success(actualItems)):
                 XCTAssertEqual(expectedItems, actualItems, file: file, line: line)
-            case let (.failure(expectedError as RemoteLoader.Error), .failure(actualError as RemoteLoader.Error)):
+            case let (.failure(expectedError as RemoteLoader<String>.Error), .failure(actualError as RemoteLoader<String>.Error)):
                 XCTAssertEqual(expectedError, actualError)
             default:
                 XCTFail("Expected result \(expectedResult) got \(result) instead.", file: file, line: line)
@@ -130,30 +107,7 @@ final class RemoteLoaderTests: XCTestCase {
         wait(for: [expectation], timeout: 1.0)
     }
     
-    private func failure(_ error: RemoteLoader.Error) -> RemoteLoader.Result {
+    private func failure(_ error: RemoteLoader<String>.Error) -> RemoteLoader<String>.Result {
         .failure(error)
-    }
-    
-    private func makeItem(
-        id: UUID,
-        description: String? = nil,
-        location: String? = nil,
-        imageURL: URL
-    ) -> (model: FeedImage, json: [String: Any]) {
-        let model = FeedImage(id: id, description: description, location: location, url: imageURL)
-        let json = [
-            "id": id.uuidString,
-            "description": description,
-            "location": location,
-            "image": imageURL.absoluteString
-        ].compactMapValues { $0 }
-        
-        return (model, json)
-    }
-    
-    private func makeJSON(_ items: [[String: Any]]) -> Data {
-        let itemsJSON = ["items": items]
-        let jsonData = try! JSONSerialization.data(withJSONObject: itemsJSON)
-        return jsonData
     }
 }

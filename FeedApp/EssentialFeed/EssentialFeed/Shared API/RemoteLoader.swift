@@ -7,38 +7,41 @@
 
 import Foundation
 
-public class RemoteLoader: FeedLoader {
+public class RemoteLoader<Resource> {
     let client: HTTPClient
     let url: URL
+    let mapper: Mapper
     
     public enum Error: Swift.Error {
         case connectivity
         case invalidData
     }
     
-    public typealias Result = FeedLoader.Result
+    public typealias Result = Swift.Result<Resource, Swift.Error>
+    public typealias Mapper = (Data, HTTPURLResponse) throws -> Resource
     
-    public init(url: URL, client: HTTPClient) {
+    public init(url: URL, client: HTTPClient, mapper: @escaping Mapper) {
         self.url = url
         self.client = client
+        self.mapper = mapper
     }
 
     public func load(completion: @escaping (Result) -> Void) {
         client.get(from: url) { [weak self] result in
-            guard self != nil else { return }
+            guard let self = self else { return }
 
             switch result {
             case let .success((data, response)):
-                completion(RemoteLoader.map(data: data, from: response))
+                completion(self.map(data: data, from: response))
             case .failure:
                 completion(.failure(Error.connectivity))
             }
         }
     }
     
-    private static func map(data: Data, from response: HTTPURLResponse) -> Result {
+    private func map(data: Data, from response: HTTPURLResponse) -> Result {
         do {
-            return .success(try FeedItemMapper.map(data: data, from: response))
+            return .success(try mapper(data, response))
         } catch {
             return .failure(Error.invalidData)
         }
