@@ -85,6 +85,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 }
 
+extension RemoteFeedLoader: @retroactive FeedLoader {}
+
 public extension FeedLoader {
     typealias Publisher = AnyPublisher<[FeedImage], Error>
     
