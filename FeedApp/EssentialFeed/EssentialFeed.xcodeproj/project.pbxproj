@@ -29,7 +29,6 @@
 		6248EA812FDD838F00010959 /* FeedItemsMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6248EA802FDD838900010959 /* FeedItemsMapper.swift */; };
 		62762A5C2FEFED0300030C8B /* EssentialFeediOS.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 62762A512FEFED0200030C8B /* EssentialFeediOS.framework */; };
 		627C4D9D2FE46B6200627A62 /* CacheFeedUseCaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 627C4D9C2FE46B5700627A62 /* CacheFeedUseCaseTests.swift */; };
-		628B3E6E3016447000B7386F /* RemoteFeedImageDataLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 628B3E6D3016447000B7386F /* RemoteFeedImageDataLoader.swift */; };
 		628B3E7130164D3800B7386F /* HTTPURLResponse+StatusCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 628B3E7030164D2B00B7386F /* HTTPURLResponse+StatusCode.swift */; };
 		628B3E7430164DF500B7386F /* URLProtocolStub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 628B3E7330164DF500B7386F /* URLProtocolStub.swift */; };
 		6293170F2FED8D0900C9492D /* EssentialFeed.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 080EDEF121B6DA7E00813479 /* EssentialFeed.framework */; };
@@ -136,7 +135,6 @@
 		62762A5B2FEFED0300030C8B /* EssentialFeediOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EssentialFeediOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		62762A682FEFEE7C00030C8B /* CI_iOS.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = CI_iOS.xctestplan; path = ../CI_iOS.xctestplan; sourceTree = "<group>"; };
 		627C4D9C2FE46B5700627A62 /* CacheFeedUseCaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheFeedUseCaseTests.swift; sourceTree = "<group>"; };
-		628B3E6D3016447000B7386F /* RemoteFeedImageDataLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteFeedImageDataLoader.swift; sourceTree = "<group>"; };
 		628B3E7030164D2B00B7386F /* HTTPURLResponse+StatusCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HTTPURLResponse+StatusCode.swift"; sourceTree = "<group>"; };
 		628B3E7330164DF500B7386F /* URLProtocolStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLProtocolStub.swift; sourceTree = "<group>"; };
 		628EDA072FBCE5DC001FFC9F /* EssentialFeedTests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "EssentialFeedTests-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -380,7 +378,6 @@
 			isa = PBXGroup;
 			children = (
 				628B3E6F30164D1D00B7386F /* Helpers */,
-				628B3E6D3016447000B7386F /* RemoteFeedImageDataLoader.swift */,
 				622616F430D7F75900E469B9 /* FeedImageDataMapper.swift */,
 				6248EA802FDD838900010959 /* FeedItemsMapper.swift */,
 			);
@@ -740,7 +737,6 @@
 				62DD882B30149B7000B420B0 /* FeedImageViewModel.swift in Sources */,
 				62DD882930149AAC00B420B0 /* FeedImagePresenter.swift in Sources */,
 				62E8E0E23013FDCD0014856C /* FeedErrorViewModel.swift in Sources */,
-				628B3E6E3016447000B7386F /* RemoteFeedImageDataLoader.swift in Sources */,
 				620C134130D6D909007EFF53 /* ImageComment.swift in Sources */,
 				622616F530D7F76300E469B9 /* FeedImageDataMapper.swift in Sources */,
 				080EDF0C21B6DAE800813479 /* FeedItem.swift in Sources */,

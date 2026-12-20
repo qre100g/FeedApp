@@ -65,13 +65,20 @@ class EssentialFeedEndToEndTests: XCTestCase {
     
     private func getFeedImageDataResult(file: StaticString = #filePath, line: UInt = #line) -> FeedImageDataLoader.Result? {
         let url = feedTestServerURL.appendingPathComponent("73A7F70C-75DA-4C2E-B5A3-EED40DC53AA6/image")
-        let loader = RemoteFeedImageDataLoader(client: ephemeralClient())
-        trackMemoryLeaks(loader, file: file, line: line)
+        let client = ephemeralClient()
+        trackMemoryLeaks(client, file: file, line: line)
         
         var receivedResult: FeedImageDataLoader.Result?
         let exp = expectation(description: "Wait for load completion")
-        _ = loader.loadImageData(from: url) { result in
-            receivedResult = result
+        _ = client.get(from: url) { result in
+            receivedResult = result.flatMap({ (data, response) in
+                do {
+                    let data = try FeedImageDataMapper.map(data: data, from: response)
+                    return .success(data)
+                } catch {
+                    return .failure(error)
+                }
+            })
             exp.fulfill()
         }
         

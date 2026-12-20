@@ -28,10 +28,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         LocalFeedLoader(store: store, currentDate: Date.init)
     }()
     
-    private lazy var remoteFeedImageDataLoader: RemoteFeedImageDataLoader = {
-        RemoteFeedImageDataLoader(client: httpClient)
-    }()
-    
     private lazy var localImageLoader: LocalFeedImageDataLoader = {
         LocalFeedImageDataLoader(store: store)
     }()
@@ -77,8 +73,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private func makeFeedImageDataLoaderWithFallback(url: URL) -> AnyPublisher<Data, Error> {
         return localImageLoader
             .loadPublisher(for: url)
-            .fallback(to: remoteFeedImageDataLoader.loadPublisher, for: url)
+            .fallback(to: remoteImageDataLoader, for: url)
             .saveToCache(cache: localImageLoader, for: url)
+    }
+    
+    private func remoteImageDataLoader(for url: URL) -> AnyPublisher<Data, Error> {
+        httpClient
+            .getPublisher(for: url)
+            .tryMap(FeedImageDataMapper.map)
+            .eraseToAnyPublisher()
     }
 
 }
