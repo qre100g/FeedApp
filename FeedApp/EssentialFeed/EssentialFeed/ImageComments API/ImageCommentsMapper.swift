@@ -11,6 +11,10 @@ struct ImageCommentsMapper {
     
     private struct Root: Decodable {
         var items: [RemoteImageCommentItem]
+        
+        var comments: [ImageComment] {
+            items.map { $0.imageComment }
+        }
     }
     
     private struct RemoteImageCommentItem: Decodable {
@@ -33,12 +37,12 @@ struct ImageCommentsMapper {
         decoder.dateDecodingStrategy = .iso8601
         guard
             isOK(response),
-            let items = try? decoder.decode(Root.self, from: data).items
+            let root = try? decoder.decode(Root.self, from: data)
         else {
             throw RemoteImageCommentsLoader.Error.invalidData
         }
 
-        return items.map { $0.imageComment }
+        return root.comments
     }
     
     private static func isOK(_ response: HTTPURLResponse) -> Bool {
