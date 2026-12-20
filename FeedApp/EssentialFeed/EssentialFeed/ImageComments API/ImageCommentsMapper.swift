@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct ImageCommentsMapper {
+public struct ImageCommentsMapper {
     
     private struct Root: Decodable {
         var items: [RemoteImageCommentItem]
@@ -32,7 +32,7 @@ struct ImageCommentsMapper {
         let username: String
     }
     
-    static func map(data: Data, from response: HTTPURLResponse) throws -> [ImageComment] {
+    public static func map(data: Data, from response: HTTPURLResponse) throws -> [ImageComment] {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         guard
