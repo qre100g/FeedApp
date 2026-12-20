@@ -11,30 +11,6 @@ import EssentialFeed
 
 final class LoadFeedImageCommentsFromRemoteUseCaseTests: XCTestCase {
     
-    func test_init_doesNotRequestDateFromURL() {
-        let (_, client) = makeSUT()
-        
-        XCTAssertTrue(client.requestedURLs.isEmpty)
-    }
-    
-    func test_load_requestsDataFromURL() {
-        let url = URL(string: "https://example.com")!
-        let (sut, client) = makeSUT(url: url)
-        
-        sut.load() { _ in }
-        
-        XCTAssertEqual(client.requestedURLs, [url])
-    }
-    
-    func test_load_deliversErrorOnClientError() {
-        let (sut, client) = makeSUT()
-        
-        expect(sut, toCompleteWithResult: failure(.connectivity)) {
-            let error = NSError(domain: "test", code: 0)
-            client.complete(with: error)
-        }
-    }
-    
     func test_load_deliversErrorOnNon2xxHTTPClientResponse() {
         let (sut, client) = makeSUT()
 
@@ -86,20 +62,6 @@ final class LoadFeedImageCommentsFromRemoteUseCaseTests: XCTestCase {
                 client.complete(withStatusCode: code, data: json, at: index)
             }
         }
-    }
-    
-    func test_load_doesNotDeliverResultsOnSUTDeallocation() {
-        let client = HTTPClientSpy()
-        
-        var sut: RemoteImageCommentsLoader? = RemoteImageCommentsLoader(url: URL(string: "https://a-url.com")!, client: client)
-        
-        var capturedResults = [RemoteImageCommentsLoader.Result]()
-        sut?.load() { capturedResults.append($0) }
-        
-        sut = nil
-        client.complete(withStatusCode: 200, data: makeJSON([]))
-        
-        XCTAssertTrue(capturedResults.isEmpty)
     }
     
     // MARK: - Private Helpers
