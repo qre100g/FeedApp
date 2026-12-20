@@ -43,13 +43,19 @@ class EssentialFeedEndToEndTests: XCTestCase {
     // MARK: - Helpers
     
     func getFeedResult(file: StaticString = #filePath, line: UInt = #line) -> FeedLoader.Result? {
-        let sut = RemoteFeedLoader(url: feedTestServerURL, client: ephemeralClient())
-        trackMemoryLeaks(sut, file: file, line: line)
+        let client = ephemeralClient()
+        trackMemoryLeaks(client, file: file, line: line)
         
         var receivedResult: FeedLoader.Result?
         let exp = expectation(description: "Wait for load completion")
-        sut.load { result in
-            receivedResult = result
+        let _ = client.get(from: feedTestServerURL) { result in
+            receivedResult = result.flatMap({ (data, response) in
+                do {
+                    return .success(try FeedItemsMapper.map(data: data, from: response))
+                } catch {
+                    return .failure(error)
+                }
+            })
             exp.fulfill()
         }
         
