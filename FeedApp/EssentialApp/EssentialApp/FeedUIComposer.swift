@@ -20,10 +20,11 @@ public enum FeedUIComposer {
         
         let feedController = makeFeedViewController(delegate: presentationAdapter, title: FeedPresenter.title)
         
-        let presenter = FeedPresenter(
-            feedView: FeedViewAdapter(controller: feedController, loader: imageLoader),
+        let presenter = LoadResourcePresenter<[FeedImage], FeedViewAdapter>(
+            resourceView: FeedViewAdapter(controller: feedController, loader: imageLoader),
             loadingView: WeakRefVirtualProxy(feedController),
-            errorView: WeakRefVirtualProxy(feedController)
+            errorView: WeakRefVirtualProxy(feedController),
+            mapper: FeedPresenter.map
         )
         presentationAdapter.presenter = presenter
         return feedController
