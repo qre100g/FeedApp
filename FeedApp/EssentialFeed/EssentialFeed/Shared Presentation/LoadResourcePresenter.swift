@@ -21,12 +21,12 @@ public final class LoadResourcePresenter<Resource, View: ResourceView> {
     let errorView: FeedErrorView
     let mapper: Mapper
     
-    var feedLoadError: String {
+    public static var loadError: String {
         NSLocalizedString(
             "GENERIC_CONNECTION_ERROR",
-            tableName: "Feed",
-            bundle: Bundle(for: FeedPresenter.self),
-            comment: "Error message when we can't load the image feed from the server"
+            tableName: "Shared",
+            bundle: Bundle(for: Self.self),
+            comment: "Error message when we can't load the resource from the server"
         )
     }
 
@@ -53,7 +53,7 @@ public final class LoadResourcePresenter<Resource, View: ResourceView> {
     }
     
     public func didFinishLoadingFeed(with error: Error) {
-        errorView.display(.error(message: feedLoadError))
+        errorView.display(.error(message: Self.loadError))
         loadingView.display(FeedLoadingViewModel(isLoading: false))
     }
 }
