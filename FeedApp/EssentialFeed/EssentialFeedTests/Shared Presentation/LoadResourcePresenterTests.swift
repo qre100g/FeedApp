@@ -81,7 +81,7 @@ final class LoadResourcePresenterTests: XCTestCase {
         return value
     }
     
-    class ViewSpy: ResourceView, FeedLoadingView, FeedErrorView {
+    class ViewSpy: ResourceView, ResourceLoadingView, FeedErrorView {
         typealias ResourceViewModel = String
         
         enum Messages: Hashable {
@@ -96,7 +96,7 @@ final class LoadResourcePresenterTests: XCTestCase {
             messages.insert(.display(resourceViewModel: viewModel))
         }
         
-        func display(_ viewModel: FeedLoadingViewModel) {
+        func display(_ viewModel: ResourceLoadingViewModel) {
             messages.insert(.display(isLoading: viewModel.isLoading))
         }
         

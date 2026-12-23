@@ -7,10 +7,6 @@
 
 import Foundation
 
-public protocol FeedLoadingView {
-    func display(_ viewModel: FeedLoadingViewModel)
-}
-
 public protocol FeedView {
     func display(_ viewModel: FeedViewModel)
 }
@@ -21,7 +17,7 @@ public protocol FeedErrorView {
 
 public final class FeedPresenter {
     let feedView: FeedView
-    let loadingView: FeedLoadingView
+    let loadingView: ResourceLoadingView
     let errorView: FeedErrorView
     
     public static var title: String {
@@ -44,7 +40,7 @@ public final class FeedPresenter {
 
     public init(
         feedView: FeedView,
-        loadingView: FeedLoadingView,
+        loadingView: ResourceLoadingView,
         errorView: FeedErrorView
     ) {
         self.feedView = feedView
@@ -54,16 +50,16 @@ public final class FeedPresenter {
     
     public func didStartLoadingFeed() {
         errorView.display(.noError)
-        loadingView.display(FeedLoadingViewModel(isLoading: true))
+        loadingView.display(ResourceLoadingViewModel(isLoading: true))
     }
     
     public func didFinishLoadingFeed(with feed: [FeedImage]) {
         feedView.display(FeedViewModel(feed: feed))
-        loadingView.display(FeedLoadingViewModel(isLoading: false))
+        loadingView.display(ResourceLoadingViewModel(isLoading: false))
     }
     
     public func didFinishLoadingFeed(with error: Error) {
         errorView.display(.error(message: feedLoadError))
-        loadingView.display(FeedLoadingViewModel(isLoading: false))
+        loadingView.display(ResourceLoadingViewModel(isLoading: false))
     }
 }

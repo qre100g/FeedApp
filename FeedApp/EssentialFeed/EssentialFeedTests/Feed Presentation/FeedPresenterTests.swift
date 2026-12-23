@@ -79,7 +79,7 @@ final class FeedPresenterTests: XCTestCase {
         return value
     }
     
-    class ViewSpy: FeedView, FeedLoadingView, FeedErrorView {
+    class ViewSpy: FeedView, ResourceLoadingView, FeedErrorView {
         enum Messages: Hashable {
             case display(errorMessage: String?)
             case display(isLoading: Bool)
@@ -92,7 +92,7 @@ final class FeedPresenterTests: XCTestCase {
             messages.insert(.display(feed: viewModel.feed))
         }
         
-        func display(_ viewModel: FeedLoadingViewModel) {
+        func display(_ viewModel: ResourceLoadingViewModel) {
             messages.insert(.display(isLoading: viewModel.isLoading))
         }
         
