@@ -332,6 +332,7 @@
 		080EDEF321B6DA7E00813479 /* EssentialFeed */ = {
 			isa = PBXGroup;
 			children = (
+				6297B81230DC2E4C00573E0F /* Shared Presentation */,
 				080EDF1021B6DFA200813479 /* Feed Feature */,
 				6248EA822FDD83AE00010959 /* Feed API */,
 				6226170430D7FFC200E469B9 /* Feed Cache */,
@@ -347,6 +348,7 @@
 		080EDEFE21B6DA7E00813479 /* EssentialFeedTests */ = {
 			isa = PBXGroup;
 			children = (
+				6297B81330DC2E6E00573E0F /* Shared Presentation */,
 				6226171430D7FFEF00E469B9 /* Helpers */,
 				6248EA832FDD8AE500010959 /* Feed API */,
 				627C4D9B2FE46B4000627A62 /* Feed Cache */,
@@ -625,6 +627,22 @@
 			path = Helpers;
 			sourceTree = "<group>";
 		};
+		6297B81230DC2E4C00573E0F /* Shared Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				6297B81030DC2C9100573E0F /* LoadResourcePresenter.swift */,
+			);
+			path = "Shared Presentation";
+			sourceTree = "<group>";
+		};
+		6297B81330DC2E6E00573E0F /* Shared Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				6297B80E30DC2C6700573E0F /* LoadResourcePresenterTests.swift */,
+			);
+			path = "Shared Presentation";
+			sourceTree = "<group>";
+		};
 		62C5BD882FE9C7E200B475AB /* FeedStoreSpecs */ = {
 			isa = PBXGroup;
 			children = (
@@ -642,7 +660,6 @@
 			children = (
 				62DD882630148EC200B420B0 /* FeedImagePresenterTests.swift */,
 				62E8E0D53013F1A80014856C /* FeedPresenterTests.swift */,
-				6297B80E30DC2C6700573E0F /* LoadResourcePresenterTests.swift */,
 				62E8E0B23013DF210014856C /* FeedLocalizationTests.swift */,
 			);
 			path = "Feed Presentation";
@@ -658,7 +675,6 @@
 				62E8E0DD3013FD500014856C /* FeedViewModel.swift */,
 				62E8E0E13013FDCD0014856C /* FeedErrorViewModel.swift */,
 				62E8E0DF3013FD980014856C /* FeedLoadingViewModel.swift */,
-				6297B81030DC2C9100573E0F /* LoadResourcePresenter.swift */,
 			);
 			path = "Feed Presentation";
 			sourceTree = "<group>";
