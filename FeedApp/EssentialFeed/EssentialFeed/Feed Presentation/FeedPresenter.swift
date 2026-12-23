@@ -33,6 +33,10 @@ public final class FeedPresenter {
             comment: "Error message when we can't load the image feed from the server"
         )
     }
+    
+    public static func map(_ feed: [FeedImage]) -> FeedViewModel {
+        FeedViewModel(feed: feed)
+    }
 
     public init(
         feedView: FeedView,

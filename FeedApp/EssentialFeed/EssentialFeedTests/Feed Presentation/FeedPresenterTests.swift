@@ -57,6 +57,14 @@ final class FeedPresenterTests: XCTestCase {
         ])
     }
     
+    func test_map_createsViewModels() {
+        let models = uniqueImageFeed().models
+        
+        let viewModel = FeedPresenter.map(models)
+        
+        XCTAssertEqual(viewModel.feed, models)
+    }
+    
     // MARK: - Helpers
     
     private func makeSUT(
