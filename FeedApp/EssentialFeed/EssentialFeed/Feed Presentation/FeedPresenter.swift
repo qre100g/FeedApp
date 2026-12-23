@@ -11,14 +11,10 @@ public protocol FeedView {
     func display(_ viewModel: FeedViewModel)
 }
 
-public protocol FeedErrorView {
-    func display(_ viewModel: FeedErrorViewModel)
-}
-
 public final class FeedPresenter {
     let feedView: FeedView
     let loadingView: ResourceLoadingView
-    let errorView: FeedErrorView
+    let errorView: ResourceErrorView
     
     public static var title: String {
         NSLocalizedString(
@@ -41,7 +37,7 @@ public final class FeedPresenter {
     public init(
         feedView: FeedView,
         loadingView: ResourceLoadingView,
-        errorView: FeedErrorView
+        errorView: ResourceErrorView
     ) {
         self.feedView = feedView
         self.loadingView = loadingView

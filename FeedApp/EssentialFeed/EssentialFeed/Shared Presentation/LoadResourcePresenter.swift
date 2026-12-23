@@ -18,7 +18,7 @@ public final class LoadResourcePresenter<Resource, View: ResourceView> {
     
     let resourceView: View
     let loadingView: ResourceLoadingView
-    let errorView: FeedErrorView
+    let errorView: ResourceErrorView
     let mapper: Mapper
     
     public static var loadError: String {
@@ -33,7 +33,7 @@ public final class LoadResourcePresenter<Resource, View: ResourceView> {
     public init(
         resourceView: View,
         loadingView: ResourceLoadingView,
-        errorView: FeedErrorView,
+        errorView: ResourceErrorView,
         mapper: @escaping Mapper
     ) {
         self.resourceView = resourceView
