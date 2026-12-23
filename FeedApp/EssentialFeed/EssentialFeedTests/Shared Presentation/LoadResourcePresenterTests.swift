@@ -30,15 +30,17 @@ final class LoadResourcePresenterTests: XCTestCase {
         )
     }
     
-    func test_didFinishLoadingFeed_displaysFeedAndStopsLoading() {
-        let (sut, view) = makeSUT()
+    func test_didFinishLoadingResource_displaysResourceAndStopsLoading() {
+        let (sut, view) = makeSUT() { resource in
+            resource + " view model"
+        }
         
-        let feed = uniqueImageFeed().models
-        sut.didFinishLoadingFeed(with: feed)
+        let resource = "a resource"
+        sut.didFinishLoading(with: resource)
         
         XCTAssertEqual(view.messages, [
             .display(isLoading: false),
-            .display(feed: feed)
+            .display(resourceViewModel: "a resource view model")
         ])
     }
     
@@ -56,11 +58,12 @@ final class LoadResourcePresenterTests: XCTestCase {
     // MARK: - Helpers
     
     private func makeSUT(
+        mapper: @escaping (String) -> String = { _ in "any resource" },
         file: StaticString = #filePath,
         line: UInt = #line
     ) -> (sut: LoadResourcePresenter, view: ViewSpy) {
         let view = ViewSpy()
-        let sut = LoadResourcePresenter(feedView: view, loadingView: view, errorView: view)
+        let sut = LoadResourcePresenter(resourceView: view, loadingView: view, errorView: view, mapper: mapper)
         trackMemoryLeaks(view, file: file, line: line)
         trackMemoryLeaks(sut, file: file, line: line)
         return (sut, view)
@@ -76,17 +79,17 @@ final class LoadResourcePresenterTests: XCTestCase {
         return value
     }
     
-    class ViewSpy: FeedView, FeedLoadingView, FeedErrorView {
+    class ViewSpy: ResourceView, FeedLoadingView, FeedErrorView {
         enum Messages: Hashable {
             case display(errorMessage: String?)
             case display(isLoading: Bool)
-            case display(feed: [FeedImage])
+            case display(resourceViewModel: String)
         }
 
         private(set) var messages = Set<Messages>()
         
-        func display(_ viewModel: FeedViewModel) {
-            messages.insert(.display(feed: viewModel.feed))
+        func display(_ viewModel: String) {
+            messages.insert(.display(resourceViewModel: viewModel))
         }
         
         func display(_ viewModel: FeedLoadingViewModel) {

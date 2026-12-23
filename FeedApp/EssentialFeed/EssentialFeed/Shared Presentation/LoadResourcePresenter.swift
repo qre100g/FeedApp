@@ -7,10 +7,17 @@
 
 import Foundation
 
+public protocol ResourceView {
+    func display(_ viewModel: String)
+}
+
 public final class LoadResourcePresenter {
-    let feedView: FeedView
+    public typealias Mapper = (String) -> String
+    
+    let resourceView: ResourceView
     let loadingView: FeedLoadingView
     let errorView: FeedErrorView
+    let mapper: Mapper
     
     var feedLoadError: String {
         NSLocalizedString(
@@ -22,13 +29,15 @@ public final class LoadResourcePresenter {
     }
 
     public init(
-        feedView: FeedView,
+        resourceView: ResourceView,
         loadingView: FeedLoadingView,
-        errorView: FeedErrorView
+        errorView: FeedErrorView,
+        mapper: @escaping Mapper
     ) {
-        self.feedView = feedView
+        self.resourceView = resourceView
         self.loadingView = loadingView
         self.errorView = errorView
+        self.mapper = mapper
     }
     
     public func didStartLoading() {
@@ -36,8 +45,8 @@ public final class LoadResourcePresenter {
         loadingView.display(FeedLoadingViewModel(isLoading: true))
     }
     
-    public func didFinishLoadingFeed(with feed: [FeedImage]) {
-        feedView.display(FeedViewModel(feed: feed))
+    public func didFinishLoading(with resource: String) {
+        resourceView.display(mapper(resource))
         loadingView.display(FeedLoadingViewModel(isLoading: false))
     }
     
