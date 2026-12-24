@@ -22,6 +22,15 @@ public final class FeedImagePresenter<View: FeedImageView, Image> where View.Ima
         self.imageTransformer = imageTransformer
     }
     
+    public static func map(_ image: FeedImage) -> FeedImageViewModel<Image> {
+        FeedImageViewModel(
+            location: image.location,
+            description: image.description,
+            image: nil,
+            isLoading: false,
+            shouldRetry: false)
+    }
+    
     public func didStartImageLoadingData(for model: FeedImage) {
         view.display(
             FeedImageViewModel(
