@@ -14,7 +14,7 @@ public protocol ResourceView {
 }
 
 public final class LoadResourcePresenter<Resource, View: ResourceView> {
-    public typealias Mapper = (Resource) -> View.ResourceViewModel
+    public typealias Mapper = (Resource) throws -> View.ResourceViewModel
     
     let resourceView: View
     let loadingView: ResourceLoadingView
@@ -48,8 +48,13 @@ public final class LoadResourcePresenter<Resource, View: ResourceView> {
     }
     
     public func didFinishLoading(with resource: Resource) {
-        resourceView.display(mapper(resource))
-        loadingView.display(ResourceLoadingViewModel(isLoading: false))
+        do {
+            let mappedResource = try mapper(resource)
+            resourceView.display(mappedResource)
+            loadingView.display(ResourceLoadingViewModel(isLoading: false))
+        } catch {
+            self.didFinishLoading(with: error)
+        }
     }
     
     public func didFinishLoading(with error: Error) {

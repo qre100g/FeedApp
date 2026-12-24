@@ -55,12 +55,23 @@ final class LoadResourcePresenterTests: XCTestCase {
         ])
     }
     
+    func test_didFinishLoadingWithMapperError_displaysLocalizedErrorMessageAndStopsLoading() {
+        let (sut, view) = makeSUT { _ in throw anyNSError()}
+        
+        sut.didFinishLoading(with: "a string")
+        
+        XCTAssertEqual(view.messages, [
+            .display(isLoading: false),
+            .display(errorMessage: localized("GENERIC_CONNECTION_ERROR"))
+        ])
+    }
+    
     // MARK: - Helpers
     
     private typealias SUT = LoadResourcePresenter<String, ViewSpy>
     
     private func makeSUT(
-        mapper: @escaping (String) -> String = { _ in "any resource" },
+        mapper: @escaping (String) throws -> String = { _ in "any resource" },
         file: StaticString = #filePath,
         line: UInt = #line
     ) -> (sut: SUT, view: ViewSpy) {
