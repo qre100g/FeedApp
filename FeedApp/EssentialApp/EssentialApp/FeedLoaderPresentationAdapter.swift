@@ -9,16 +9,17 @@ import EssentialFeed
 import EssentialFeediOS
 import Combine
 
-final class FeedLoaderPresentationAdapter: FeedViewControllerDelegate {
-    private let loader: () -> AnyPublisher<[FeedImage], Error>
-    var presenter: LoadResourcePresenter<[FeedImage], FeedViewAdapter>?
+final class LoadResourcePresentationAdapter<Resource, Adapter: ResourceView> {
+    
+    private let loader: () -> AnyPublisher<Resource, Error>
+    var presenter: LoadResourcePresenter<Resource, Adapter>?
     private var cancellable: AnyCancellable?
     
-    init(loader: @escaping () -> AnyPublisher<[FeedImage], Error>) {
+    init(loader: @escaping () -> AnyPublisher<Resource, Error>) {
         self.loader = loader
     }
     
-    func didRequestFeedRefresh() {
+    func loadResource() {
         presenter?.didStartLoading()
         
         cancellable = loader()
@@ -31,5 +32,12 @@ final class FeedLoaderPresentationAdapter: FeedViewControllerDelegate {
             } receiveValue: { [weak self] feed in
                 self?.presenter?.didFinishLoading(with: feed)
             }
+    }
+    
+}
+
+extension LoadResourcePresentationAdapter: FeedViewControllerDelegate where Resource == [FeedImage] {
+    func didRequestFeedRefresh() {
+        loadResource()
     }
 }
