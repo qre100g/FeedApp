@@ -1,5 +1,5 @@
 //
-//  FeedViewController+TestHelpers.swift
+//  ListViewController+TestHelpers.swift
 //  EssentialFeed
 //
 //  Created by Mukesh Kondreddy on 02/07/26.
@@ -8,7 +8,7 @@
 import UIKit
 import EssentialFeediOS
 
-extension FeedViewController {
+extension ListViewController {
     
     var isShowingLoadingIndicator: Bool {
         refreshControl?.isRefreshing == true

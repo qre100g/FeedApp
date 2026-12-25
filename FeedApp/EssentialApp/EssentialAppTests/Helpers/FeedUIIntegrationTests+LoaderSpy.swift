@@ -1,5 +1,5 @@
 //
-//  FeedViewController+LoaderSpy.swift
+//  ListViewController+LoaderSpy.swift
 //  EssentialFeed
 //
 //  Created by Mukesh Kondreddy on 02/07/26.

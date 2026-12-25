@@ -45,7 +45,7 @@
 		6226171D30D8004100E469B9 /* EssentialFeedEndToEndTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226171B30D8004100E469B9 /* EssentialFeedEndToEndTests.swift */; };
 		6226172030D8005100E469B9 /* EssentialFeedCacheIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226171E30D8005100E469B9 /* EssentialFeedCacheIntegrationTests.swift */; };
 		6226173030D8005800E469B9 /* FeedImageCellController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226172130D8005800E469B9 /* FeedImageCellController.swift */; };
-		6226173130D8005800E469B9 /* FeedViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226172230D8005800E469B9 /* FeedViewController.swift */; };
+		6226173130D8005800E469B9 /* ListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226172230D8005800E469B9 /* ListViewController.swift */; };
 		6226173230D8005800E469B9 /* UIImageView+Animations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226172430D8005800E469B9 /* UIImageView+Animations.swift */; };
 		6226173330D8005800E469B9 /* UIRefreshControl+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226172530D8005800E469B9 /* UIRefreshControl+Helpers.swift */; };
 		6226173430D8005800E469B9 /* UITableView+Dequeueing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226172630D8005800E469B9 /* UITableView+Dequeueing.swift */; };
@@ -202,7 +202,7 @@
 		6226171B30D8004100E469B9 /* EssentialFeedEndToEndTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EssentialFeedEndToEndTests.swift; sourceTree = "<group>"; };
 		6226171E30D8005100E469B9 /* EssentialFeedCacheIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EssentialFeedCacheIntegrationTests.swift; sourceTree = "<group>"; };
 		6226172130D8005800E469B9 /* FeedImageCellController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedImageCellController.swift; sourceTree = "<group>"; };
-		6226172230D8005800E469B9 /* FeedViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedViewController.swift; sourceTree = "<group>"; };
+		6226172230D8005800E469B9 /* ListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewController.swift; sourceTree = "<group>"; };
 		6226172430D8005800E469B9 /* UIImageView+Animations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImageView+Animations.swift"; sourceTree = "<group>"; };
 		6226172530D8005800E469B9 /* UIRefreshControl+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIRefreshControl+Helpers.swift"; sourceTree = "<group>"; };
 		6226172630D8005800E469B9 /* UITableView+Dequeueing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITableView+Dequeueing.swift"; sourceTree = "<group>"; };
@@ -519,7 +519,7 @@
 			isa = PBXGroup;
 			children = (
 				6226172130D8005800E469B9 /* FeedImageCellController.swift */,
-				6226172230D8005800E469B9 /* FeedViewController.swift */,
+				6226172230D8005800E469B9 /* ListViewController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -1070,7 +1070,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6226173030D8005800E469B9 /* FeedImageCellController.swift in Sources */,
-				6226173130D8005800E469B9 /* FeedViewController.swift in Sources */,
+				6226173130D8005800E469B9 /* ListViewController.swift in Sources */,
 				6226173230D8005800E469B9 /* UIImageView+Animations.swift in Sources */,
 				6226173330D8005800E469B9 /* UIRefreshControl+Helpers.swift in Sources */,
 				6226173430D8005800E469B9 /* UITableView+Dequeueing.swift in Sources */,

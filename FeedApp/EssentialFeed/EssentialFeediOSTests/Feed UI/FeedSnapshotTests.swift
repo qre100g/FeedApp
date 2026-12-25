@@ -49,10 +49,10 @@ final class FeedSnapshotTests: XCTestCase {
     
     // MARK: - Helpers
     
-    private func makeSUT() -> FeedViewController {
-        let bundle = Bundle(for: FeedViewController.self)
+    private func makeSUT() -> ListViewController {
+        let bundle = Bundle(for: ListViewController.self)
         let storyboard = UIStoryboard(name: "Feed", bundle: bundle)
-        let controller = storyboard.instantiateInitialViewController() as! FeedViewController
+        let controller = storyboard.instantiateInitialViewController() as! ListViewController
         
         controller.loadViewIfNeeded()
         return controller
@@ -94,7 +94,7 @@ final class FeedSnapshotTests: XCTestCase {
     
 }
 
-private extension FeedViewController {
+private extension ListViewController {
     func display(_ images: [ImageStub]) {
         let cellControllers = images.map { image in
             let controller = FeedImageCellController(model: image.viewModel, delegate: image)

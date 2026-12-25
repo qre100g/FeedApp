@@ -1,5 +1,5 @@
 //
-//  FeedViewController.swift
+//  ListViewController.swift
 //  EssentialFeed
 //
 //  Created by Mukesh Kondreddy on 28/06/26.
@@ -18,10 +18,10 @@ public protocol CellController {
     func cancel()
 }
 
-public final class FeedViewController: UITableViewController, UITableViewDataSourcePrefetching, ResourceLoadingView, ResourceErrorView {
+public final class ListViewController: UITableViewController, UITableViewDataSourcePrefetching, ResourceLoadingView, ResourceErrorView {
 
     public var delegate: FeedViewControllerDelegate?
-    private var onViewAppearing: ((FeedViewController) -> Void)?
+    private var onViewAppearing: ((ListViewController) -> Void)?
     
     private var loadingControllers = [IndexPath: CellController]()
     
