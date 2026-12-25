@@ -37,12 +37,6 @@ final class LoadResourcePresentationAdapter<Resource, View: ResourceView> {
     
 }
 
-extension LoadResourcePresentationAdapter: FeedViewControllerDelegate where Resource == [FeedImage] {
-    func didRequestFeedRefresh() {
-        loadResource()
-    }
-}
-
 extension LoadResourcePresentationAdapter: FeedImageCellControllerDelegate where Resource == Data {
     func didRequestImage() {
         loadResource()

@@ -20,7 +20,7 @@ public enum FeedUIComposer {
     ) -> ListViewController {
         let presentationAdapter = FeedPresentationAdapter(loader: feedLoader)
         
-        let feedController = makeFeedViewController(delegate: presentationAdapter, title: FeedPresenter.title)
+        let feedController = makeFeedViewController(presentationAdapter: presentationAdapter, title: FeedPresenter.title)
         
         let presenter = LoadResourcePresenter<[FeedImage], FeedViewAdapter>(
             resourceView: FeedViewAdapter(controller: feedController, loader: imageLoader),
@@ -33,13 +33,13 @@ public enum FeedUIComposer {
     }
     
     private static func makeFeedViewController(
-        delegate: FeedViewControllerDelegate,
+        presentationAdapter: FeedPresentationAdapter,
         title: String
     ) -> ListViewController {
         let bundle = Bundle(for: ListViewController.self)
         let storyboard = UIStoryboard(name: "Feed", bundle: bundle)
         let feedController = storyboard.instantiateInitialViewController() as! ListViewController
-        feedController.delegate = delegate
+        feedController.onRefresh = presentationAdapter.loadResource
         feedController.title = title
         return feedController
     }
