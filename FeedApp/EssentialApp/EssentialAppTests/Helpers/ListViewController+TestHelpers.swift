@@ -52,12 +52,12 @@ extension ListViewController {
         errorView.simulateTap()
     }
     
-    func numberOfRenderedFeedImageViews() -> Int {
+    func numberOfRenderedViews() -> Int {
         tableView.numberOfSections == 0 ? 0 : tableView.numberOfRows(inSection: 0)
     }
     
     func feedImageView(at index: Int = 0) -> UITableViewCell? {
-        guard numberOfRenderedFeedImageViews() > index else {
+        guard numberOfRenderedViews() > index else {
             return nil
         }
         
@@ -98,5 +98,19 @@ extension ListViewController {
         let ds = tableView.prefetchDataSource
         let index = IndexPath(row: row, section: feedImagesSection)
         ds?.tableView?(tableView, cancelPrefetchingForRowsAt: [index])
+    }
+    
+    func commentView(at index: Int = 0) -> UITableViewCell? {
+        guard numberOfRenderedViews() > index else {
+            return nil
+        }
+        
+        let ds = tableView.dataSource
+        let indexPath = IndexPath(row: index, section: commentsSection)
+        return ds?.tableView(tableView, cellForRowAt: indexPath)
+    }
+    
+    var commentsSection: Int {
+        0
     }
 }

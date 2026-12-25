@@ -55,31 +55,29 @@ final class CommentsUIIntegrationTests: XCTestCase {
     }
     
     func test_loadFeedCompletion_rendersSuccessfullyLoadedFeed() {
-        let image0 = makeImage(description: "a description", location: "a location")
-        let image1 = makeImage(description: nil, location: "another location")
-        let image2 = makeImage(description: "another description", location: nil)
-        let image3 = makeImage(description: nil, location: nil)
+        let comment0 = makeComment(username: "a username", message: "a message", date: Date())
+        let comment1 = makeComment(username: "another username", message: "another message", date: Date())
         let (sut, loader) = makeSUT()
 
         sut.simulateViewAppearance()
         assertThat(sut, isRendering: [])
         
-        loader.completeCommentLoading(with: [image0], at: 0)
-        assertThat(sut, isRendering: [image0])
+        loader.completeCommentLoading(with: [comment0], at: 0)
+        assertThat(sut, isRendering: [comment0])
         
         sut.simulateUserInitiatedReload()
-        loader.completeCommentLoading(with: [image0, image1, image2, image3], at: 1)
-        assertThat(sut, isRendering: [image0, image1, image2, image3])
+        loader.completeCommentLoading(with: [comment0, comment1], at: 1)
+        assertThat(sut, isRendering: [comment0, comment1])
     }
     
     func test_loadFeedCompletion_rendersSuccessfullyLoadedEmptyFeedAfterNonEmptyFeed() {
-        let image0 = makeImage()
-        let image1 = makeImage()
+        let comment0 = makeComment(username: "a username", message: "a message", date: Date())
+        let comment1 = makeComment(username: "another username", message: "another message", date: Date())
         let (sut, loader) = makeSUT()
         
         sut.simulateViewAppearance()
-        loader.completeCommentLoading(with: [image0, image1], at: 0)
-        assertThat(sut, isRendering: [image0, image1])
+        loader.completeCommentLoading(with: [comment0, comment1], at: 0)
+        assertThat(sut, isRendering: [comment0, comment1])
         
         sut.simulateUserInitiatedReload()
         loader.completeCommentLoading(with: [], at: 1)
@@ -87,18 +85,18 @@ final class CommentsUIIntegrationTests: XCTestCase {
     }
     
     func test_loadFeedCompletion_doesNotAlterCurrentRenderingStateOnLoadError() {
-        let image = makeImage()
+        let comment = makeComment(username: "a username", message: "a message", date: Date())
         let (sut, loader) = makeSUT()
 
         sut.simulateViewAppearance()
         assertThat(sut, isRendering: [])
         
-        loader.completeCommentLoading(with: [image], at: 0)
-        assertThat(sut, isRendering: [image])
+        loader.completeCommentLoading(with: [comment], at: 0)
+        assertThat(sut, isRendering: [comment])
         
         sut.simulateUserInitiatedReload()
         loader.completeCommentLoadingWithError(at: 1)
-        assertThat(sut, isRendering: [image])
+        assertThat(sut, isRendering: [comment])
     }
     
     func test_loadCommentCompletion_rendersErrorMessageOnErrorUntilNextReload() {
@@ -145,75 +143,47 @@ final class CommentsUIIntegrationTests: XCTestCase {
     private func makeSUT(
         file: StaticString = #filePath,
         line: UInt = #line
-    ) -> (sut: ListViewController, loader: FeedLoaderSpy) {
-        let loader = FeedLoaderSpy()
-        let sut = CommentsUIComposer.feedComposedWith(feedLoader: loader.loadPublisher, imageLoader: loader.loadPublisher)
+    ) -> (sut: ListViewController, loader: CommentsLoaderSpy) {
+        let loader = CommentsLoaderSpy()
+        let sut = CommentsUIComposer.feedComposedWith(commentsLoader: loader.loadPublisher)
         trackMemoryLeaks(loader, file: file, line: line)
         trackMemoryLeaks(sut, file: file, line: line)
         return (sut, loader)
     }
     
-    private func makeImage(
-        description: String? = nil,
-        location: String? = nil,
-        url: URL = URL(string: "https://any-url.com")!
-    ) -> FeedImage {
-        FeedImage(id: UUID(), description: description, location: location, url: url)
+    private func makeComment(
+        username: String,
+        message: String,
+        date: Date
+    ) -> ImageComment {
+        ImageComment(id: UUID(), message: message, createdAt: date, username: username)
     }
 
 }
 
 extension CommentsUIIntegrationTests {
     
-    class FeedLoaderSpy: FeedImageDataLoader {
+    class CommentsLoaderSpy {
         
-        // MARK: - FeedLoader
-        
-        private(set) var feedRequests = [PassthroughSubject<[FeedImage], Error>]()
+        private(set) var commentRequests = [PassthroughSubject<[ImageComment], Error>]()
         
         var loadCommentsCallCount: Int {
-            feedRequests.count
+            commentRequests.count
         }
         
-        func loadPublisher() -> AnyPublisher<[FeedImage], Error> {
-            let publisher = PassthroughSubject<[FeedImage], Error>()
-            feedRequests.append(publisher)
+        func loadPublisher() -> AnyPublisher<[ImageComment], Error> {
+            let publisher = PassthroughSubject<[ImageComment], Error>()
+            commentRequests.append(publisher)
             return publisher.eraseToAnyPublisher()
         }
         
-        func completeCommentLoading(with images: [FeedImage] = [], at index: Int = 0) {
-            feedRequests[index].send(images)
+        func completeCommentLoading(with images: [ImageComment] = [], at index: Int = 0) {
+            commentRequests[index].send(images)
         }
         
         func completeCommentLoadingWithError(at index: Int = 0) {
             let error = NSError(domain: "any-domain", code: 0)
-            feedRequests[index].send(completion: .failure(error))
-        }
-        
-        // MARK: - FeedImageDataLoader
-        
-        private struct TaskSpy: FeedImageDataLoaderTask {
-            let cancelCallback: () -> Void
-            func cancel() {
-                cancelCallback()
-            }
-        }
-        
-        func loadImageData(
-            from url: URL,
-            completion: @escaping (FeedImageDataLoader.Result) -> Void
-        ) -> FeedImageDataLoaderTask {
-            
-            return TaskSpy {}
-        }
-        
-        func cancelImageDataLoad(from url: URL) {
-        }
-        
-        func completeImageLoading(with data: Data = Data(), at index: Int = 0) {
-        }
-        
-        func completeImageLoadingWithError(at index: Int = 0) {
+            commentRequests[index].send(completion: .failure(error))
         }
     }
 }
@@ -239,19 +209,19 @@ extension CommentsUIIntegrationTests {
     
     func assertThat(
         _ sut: ListViewController,
-        isRendering feed: [FeedImage],
+        isRendering comments: [ImageComment],
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
         sut.tableView.enforceLayoutCycle()
         
-        guard sut.numberOfRenderedFeedImageViews() == feed.count else {
-            XCTFail("Expected \(feed.count) images, got \(sut.numberOfRenderedFeedImageViews()) instead", file: file, line: line)
+        guard sut.numberOfRenderedViews() == comments.count else {
+            XCTFail("Expected \(comments.count) comments, got \(sut.numberOfRenderedViews()) instead", file: file, line: line)
             return
         }
         
-        feed.enumerated().forEach { index, image in
-            assertThat(sut, hasViewConfiguredFor: image, at: index, file: file, line: line)
+        ImageCommentsPresenter.map(comments).comments.enumerated().forEach { index, comment in
+            assertThat(sut, hasViewConfiguredFor: comment, at: index, file: file, line: line)
         }
         
         executeRunLoopToCleanUpReferences()
@@ -259,26 +229,25 @@ extension CommentsUIIntegrationTests {
     
     func assertThat(
         _ sut: ListViewController,
-        hasViewConfiguredFor image: FeedImage,
+        hasViewConfiguredFor comment: ImageCommentViewModel,
         at index: Int,
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
-        let view = sut.feedImageView(at: index)
+        let view = sut.commentView(at: index)
         
-        guard let cell = view as? FeedImageCell else {
-            XCTFail("Expected \(FeedImageCell.self) instance, got \(String(describing: view)) instead", file: file, line: line)
+        guard let cell = view as? ImageCommentCell else {
+            XCTFail("Expected \(ImageCommentCell.self) instance, got \(String(describing: view)) instead", file: file, line: line)
             return
         }
         
-        let shouldLocationBeVisible = image.location != nil
-        XCTAssertEqual(cell.isShowingLocation, shouldLocationBeVisible, file: file, line: line)
-        XCTAssertEqual(cell.locationText, image.location, file: file, line: line)
-        XCTAssertEqual(cell.descriptionText, image.description, file: file, line: line)
+        XCTAssertEqual(cell.username, comment.username, file: file, line: line)
+        XCTAssertEqual(cell.date, comment.date, file: file, line: line)
+        XCTAssertEqual(cell.message, comment.message, file: file, line: line)
     }
     
     private func executeRunLoopToCleanUpReferences() {
-        RunLoop.current.run(until: Date()+1)
+        RunLoop.current.run(until: Date())
     }
     
 }

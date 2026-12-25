@@ -12,32 +12,31 @@ import Combine
 
 public enum CommentsUIComposer {
     
-    private typealias FeedPresentationAdapter = LoadResourcePresentationAdapter<[FeedImage], FeedViewAdapter>
+    private typealias CommentsPresentationAdapter = LoadResourcePresentationAdapter<[ImageComment], CommentsViewAdapter>
     
     public static func feedComposedWith(
-        feedLoader: @escaping () -> AnyPublisher<[FeedImage], Error>,
-        imageLoader: @escaping (URL) -> FeedImageDataLoader.Publisher
+        commentsLoader: @escaping () -> AnyPublisher<[ImageComment], Error>
     ) -> ListViewController {
-        let presentationAdapter = FeedPresentationAdapter(loader: feedLoader)
+        let presentationAdapter = CommentsPresentationAdapter(loader: commentsLoader)
         
-        let feedController = makeFeedViewController(presentationAdapter: presentationAdapter, title: ImageCommentsPresenter.title)
+        let commentsController = makeCommentsViewController(presentationAdapter: presentationAdapter, title: ImageCommentsPresenter.title)
         
-        let presenter = LoadResourcePresenter<[FeedImage], FeedViewAdapter>(
-            resourceView: FeedViewAdapter(controller: feedController, loader: imageLoader),
-            loadingView: WeakRefVirtualProxy(feedController),
-            errorView: WeakRefVirtualProxy(feedController),
-            mapper: FeedPresenter.map
+        let presenter = LoadResourcePresenter<[ImageComment], CommentsViewAdapter>(
+            resourceView: CommentsViewAdapter(controller: commentsController),
+            loadingView: WeakRefVirtualProxy(commentsController),
+            errorView: WeakRefVirtualProxy(commentsController),
+            mapper: { ImageCommentsPresenter.map($0) }
         )
         presentationAdapter.presenter = presenter
-        return feedController
+        return commentsController
     }
     
-    private static func makeFeedViewController(
-        presentationAdapter: FeedPresentationAdapter,
+    private static func makeCommentsViewController(
+        presentationAdapter: CommentsPresentationAdapter,
         title: String
     ) -> ListViewController {
         let bundle = Bundle(for: ListViewController.self)
-        let storyboard = UIStoryboard(name: "Feed", bundle: bundle)
+        let storyboard = UIStoryboard(name: "ImageComments", bundle: bundle)
         let feedController = storyboard.instantiateInitialViewController() as! ListViewController
         feedController.onRefresh = presentationAdapter.loadResource
         feedController.title = title

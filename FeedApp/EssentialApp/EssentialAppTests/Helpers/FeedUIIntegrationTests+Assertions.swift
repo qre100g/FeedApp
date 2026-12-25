@@ -19,8 +19,8 @@ extension FeedUIIntegrationTests {
     ) {
         sut.tableView.enforceLayoutCycle()
         
-        guard sut.numberOfRenderedFeedImageViews() == feed.count else {
-            XCTFail("Expected \(feed.count) images, got \(sut.numberOfRenderedFeedImageViews()) instead", file: file, line: line)
+        guard sut.numberOfRenderedViews() == feed.count else {
+            XCTFail("Expected \(feed.count) images, got \(sut.numberOfRenderedViews()) instead", file: file, line: line)
             return
         }
         

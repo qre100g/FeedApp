@@ -15,7 +15,7 @@ final class FeedAcceptanceTests: XCTestCase {
     func test_onLaunch_displaysRemoteFeedWhenCustomerHasConnectivity() {
         let feed = launch(httpClient: .online(response), store: .empty)
         
-        XCTAssertEqual(feed.numberOfRenderedFeedImageViews(), 2)
+        XCTAssertEqual(feed.numberOfRenderedViews(), 2)
         XCTAssertEqual(feed.renderedFeedImageData(at: 0), makeImageData())
         XCTAssertEqual(feed.renderedFeedImageData(at: 1), makeImageData())
     }
@@ -28,7 +28,7 @@ final class FeedAcceptanceTests: XCTestCase {
         
         let offlineFeed = launch(httpClient: .offline, store: sharedStore)
         
-        XCTAssertEqual(offlineFeed.numberOfRenderedFeedImageViews(), 2)
+        XCTAssertEqual(offlineFeed.numberOfRenderedViews(), 2)
         XCTAssertEqual(offlineFeed.renderedFeedImageData(at: 0), makeImageData())
         XCTAssertEqual(offlineFeed.renderedFeedImageData(at: 1), makeImageData())
     }
@@ -36,7 +36,7 @@ final class FeedAcceptanceTests: XCTestCase {
     func test_onLaunch_displaysEmptyFeedWhenCustomreHasNoConnectivityAndNoCache() {
         let offlineFeed = launch(httpClient: .offline, store: .empty)
         
-        XCTAssertEqual(offlineFeed.numberOfRenderedFeedImageViews(), 0)
+        XCTAssertEqual(offlineFeed.numberOfRenderedViews(), 0)
     }
     
     func test_onEnteringBackground_deletesExpiredFeedCache() {
