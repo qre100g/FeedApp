@@ -519,7 +519,6 @@
 			isa = PBXGroup;
 			children = (
 				6226172130D8005800E469B9 /* FeedImageCellController.swift */,
-				6226172230D8005800E469B9 /* ListViewController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -528,9 +527,6 @@
 			isa = PBXGroup;
 			children = (
 				6226172430D8005800E469B9 /* UIImageView+Animations.swift */,
-				6226172530D8005800E469B9 /* UIRefreshControl+Helpers.swift */,
-				6226172630D8005800E469B9 /* UITableView+Dequeueing.swift */,
-				6226172730D8005800E469B9 /* UIView+Shimmering.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -539,7 +535,6 @@
 			isa = PBXGroup;
 			children = (
 				6226172830D8005800E469B9 /* Helpers */,
-				6226172930D8005800E469B9 /* ErrorView.swift */,
 				6226172A30D8005800E469B9 /* Feed.storyboard */,
 				6226172B30D8005800E469B9 /* Feed.xcassets */,
 				6226172C30D8005800E469B9 /* FeedImageCell.swift */,
@@ -559,6 +554,7 @@
 		6226172F30D8005800E469B9 /* EssentialFeediOS */ = {
 			isa = PBXGroup;
 			children = (
+				6279573230DE75C900CC3F5F /* Shared UI */,
 				6226172E30D8005800E469B9 /* Feed UI */,
 			);
 			path = EssentialFeediOS;
@@ -642,6 +638,42 @@
 				6226174830D8006200E469B9 /* FeedSnapshotTests.swift */,
 			);
 			path = "Feed UI";
+			sourceTree = "<group>";
+		};
+		6279573230DE75C900CC3F5F /* Shared UI */ = {
+			isa = PBXGroup;
+			children = (
+				6279573430DE762700CC3F5F /* Controllers */,
+				6279573330DE760E00CC3F5F /* Views */,
+			);
+			path = "Shared UI";
+			sourceTree = "<group>";
+		};
+		6279573330DE760E00CC3F5F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6226172930D8005800E469B9 /* ErrorView.swift */,
+				6279573530DE763500CC3F5F /* Helpers */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6279573430DE762700CC3F5F /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				6226172230D8005800E469B9 /* ListViewController.swift */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		6279573530DE763500CC3F5F /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				6226172530D8005800E469B9 /* UIRefreshControl+Helpers.swift */,
+				6226172630D8005800E469B9 /* UITableView+Dequeueing.swift */,
+				6226172730D8005800E469B9 /* UIView+Shimmering.swift */,
+			);
+			path = Helpers;
 			sourceTree = "<group>";
 		};
 		627C4D9B2FE46B4000627A62 /* Feed Cache */ = {
