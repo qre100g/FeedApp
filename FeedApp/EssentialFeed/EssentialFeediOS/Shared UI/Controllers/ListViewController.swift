@@ -14,6 +14,11 @@ public protocol CellController {
     func cancel()
 }
 
+public extension CellController {
+    func preload() {}
+    func cancel() {}
+}
+
 public final class ListViewController: UITableViewController, UITableViewDataSourcePrefetching, ResourceLoadingView, ResourceErrorView {
 
     public var onRefresh: (() -> Void)?

@@ -8,7 +8,7 @@
 import UIKit
 import EssentialFeed
 
-public final class ImageCommentCellController: CellController{
+public final class ImageCommentCellController: CellController {
     private let model: ImageCommentViewModel
 
     public init(model: ImageCommentViewModel) {
@@ -22,9 +22,5 @@ public final class ImageCommentCellController: CellController{
         cell.dateLabel.text = model.date
         return cell
     }
-    
-    public func preload() {}
-    
-    public func cancel() {}
 }
 
