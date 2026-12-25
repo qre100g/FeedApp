@@ -1,5 +1,5 @@
 //
-//  FeedLoaderPresentationAdapter.swift
+//  LoadResourcePresentationAdapter.swift
 //  EssentialFeed
 //
 //  Created by Mukesh Kondreddy on 12/07/26.
