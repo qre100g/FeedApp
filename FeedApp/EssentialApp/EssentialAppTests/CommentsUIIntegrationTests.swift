@@ -21,21 +21,21 @@ final class CommentsUIIntegrationTests: XCTestCase {
         XCTAssertEqual(sut.title, commentsViewTitle)
     }
 
-    func test_loadFeedActions_requestFeedFromLoader() {
+    func test_loadCommentsActions_requestCommentsFromLoader() {
         let (sut, loader) = makeSUT()
-        XCTAssertEqual(loader.loadFeedCallCount, 0, "Expected no loading requests before view is loaded")
+        XCTAssertEqual(loader.loadCommentsCallCount, 0, "Expected no loading requests before view is loaded")
         
         sut.simulateViewAppearance()
-        XCTAssertEqual(loader.loadFeedCallCount, 1, "Expected a loading request on view appearing")
+        XCTAssertEqual(loader.loadCommentsCallCount, 1, "Expected a loading request on view appearing")
         
-        sut.simulateUserInitiatedFeedReload()
-        XCTAssertEqual(loader.loadFeedCallCount, 2, "Expected another loading request after user initiated reload")
+        sut.simulateUserInitiatedReload()
+        XCTAssertEqual(loader.loadCommentsCallCount, 2, "Expected another loading request after user initiated reload")
         
-        sut.simulateUserInitiatedFeedReload()
-        XCTAssertEqual(loader.loadFeedCallCount, 3, "Expected yet another loading request after user initiated reload")
+        sut.simulateUserInitiatedReload()
+        XCTAssertEqual(loader.loadCommentsCallCount, 3, "Expected yet another loading request after user initiated reload")
 
         sut.simulateViewAppearance()
-        XCTAssertEqual(loader.loadFeedCallCount, 3, "Expected no loading request after view reappeared")
+        XCTAssertEqual(loader.loadCommentsCallCount, 3, "Expected no loading request after view reappeared")
     }
     
     func test_loadingFeedIndicator_isVisibleWhileLoadingFeed() {
@@ -47,7 +47,7 @@ final class CommentsUIIntegrationTests: XCTestCase {
         loader.completeFeedLoading(at: 0)
         XCTAssertFalse(sut.isShowingLoadingIndicator, "Expected no loading indicator after feed is loaded")
         
-        sut.simulateUserInitiatedFeedReload()
+        sut.simulateUserInitiatedReload()
         XCTAssertTrue(sut.isShowingLoadingIndicator, "Expected loading indicator once the user initiated reload")
         
         loader.completeFeedLoadingWithError(at: 1)
@@ -67,7 +67,7 @@ final class CommentsUIIntegrationTests: XCTestCase {
         loader.completeFeedLoading(with: [image0], at: 0)
         assertThat(sut, isRendering: [image0])
         
-        sut.simulateUserInitiatedFeedReload()
+        sut.simulateUserInitiatedReload()
         loader.completeFeedLoading(with: [image0, image1, image2, image3], at: 1)
         assertThat(sut, isRendering: [image0, image1, image2, image3])
     }
@@ -81,7 +81,7 @@ final class CommentsUIIntegrationTests: XCTestCase {
         loader.completeFeedLoading(with: [image0, image1], at: 0)
         assertThat(sut, isRendering: [image0, image1])
         
-        sut.simulateUserInitiatedFeedReload()
+        sut.simulateUserInitiatedReload()
         loader.completeFeedLoading(with: [], at: 1)
         assertThat(sut, isRendering: [])
     }
@@ -96,7 +96,7 @@ final class CommentsUIIntegrationTests: XCTestCase {
         loader.completeFeedLoading(with: [image], at: 0)
         assertThat(sut, isRendering: [image])
         
-        sut.simulateUserInitiatedFeedReload()
+        sut.simulateUserInitiatedReload()
         loader.completeFeedLoadingWithError(at: 1)
         assertThat(sut, isRendering: [image])
     }
@@ -110,7 +110,7 @@ final class CommentsUIIntegrationTests: XCTestCase {
         loader.completeFeedLoadingWithError()
         XCTAssertEqual(sut.errorMessage, loadError)
         
-        sut.simulateUserInitiatedFeedReload()
+        sut.simulateUserInitiatedReload()
         XCTAssertEqual(sut.errorMessage, nil)
     }
     
@@ -171,7 +171,7 @@ extension CommentsUIIntegrationTests {
         
         private(set) var feedRequests = [PassthroughSubject<[FeedImage], Error>]()
         
-        var loadFeedCallCount: Int {
+        var loadCommentsCallCount: Int {
             feedRequests.count
         }
         
