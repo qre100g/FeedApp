@@ -13,12 +13,12 @@ import EssentialApp
 
 final class CommentsUIIntegrationTests: XCTestCase {
     
-    func test_feedView_hasTitle() {
+    func test_commentsView_hasTitle() {
         let (sut, _) = makeSUT()
         
         sut.loadViewIfNeeded()
 
-        XCTAssertEqual(sut.title, feedTitle)
+        XCTAssertEqual(sut.title, commentsViewTitle)
     }
 
     func test_loadFeedActions_requestFeedFromLoader() {
@@ -467,8 +467,8 @@ extension CommentsUIIntegrationTests {
         func display(_ viewModel: String) {}
     }
     
-    var feedTitle: String {
-        FeedPresenter.title
+    var commentsViewTitle: String {
+        ImageCommentsPresenter.title
     }
     
     var loadError: String {

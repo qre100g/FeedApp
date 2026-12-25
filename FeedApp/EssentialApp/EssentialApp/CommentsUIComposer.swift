@@ -20,7 +20,7 @@ public enum CommentsUIComposer {
     ) -> ListViewController {
         let presentationAdapter = FeedPresentationAdapter(loader: feedLoader)
         
-        let feedController = makeFeedViewController(presentationAdapter: presentationAdapter, title: FeedPresenter.title)
+        let feedController = makeFeedViewController(presentationAdapter: presentationAdapter, title: ImageCommentsPresenter.title)
         
         let presenter = LoadResourcePresenter<[FeedImage], FeedViewAdapter>(
             resourceView: FeedViewAdapter(controller: feedController, loader: imageLoader),
