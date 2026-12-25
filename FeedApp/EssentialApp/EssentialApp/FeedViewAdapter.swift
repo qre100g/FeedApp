@@ -33,14 +33,8 @@ final class FeedViewAdapter: ResourceView {
             let presenter = LoadResourcePresenter<Data, WeakRefVirtualProxy<FeedImageCellController>>(
                 resourceView: WeakRefVirtualProxy(view),
                 loadingView: WeakRefVirtualProxy(view),
-                errorView: WeakRefVirtualProxy(view)
-            ) { data in
-                guard let image = UIImage(data: data) else {
-                    throw InvalidImageData()
-                }
-
-                return image
-            }
+                errorView: WeakRefVirtualProxy(view),
+                mapper: UIImage.tryMake)
             
             adapter.presenter = presenter
             
@@ -49,4 +43,16 @@ final class FeedViewAdapter: ResourceView {
     }
 }
 
-private struct InvalidImageData: Error {}
+extension UIImage {
+    
+    private struct InvalidImageData: Error {}
+    
+    static func tryMake(_ data: Data) throws -> UIImage {
+        guard let image = UIImage(data: data) else {
+            throw InvalidImageData()
+        }
+        return image
+    }
+    
+}
+
