@@ -34,6 +34,8 @@
 		6226179230D8009200E469B9 /* FeedAcceptanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226177F30D8009200E469B9 /* FeedAcceptanceTests.swift */; };
 		6226179330D8009200E469B9 /* FeedUIIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226178030D8009200E469B9 /* FeedUIIntegrationTests.swift */; };
 		6226179430D8009200E469B9 /* SceneDelegateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226178130D8009200E469B9 /* SceneDelegateTests.swift */; };
+		6273A85830DEF744004353C7 /* CommentsUIIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6273A85730DEF737004353C7 /* CommentsUIIntegrationTests.swift */; };
+		6273A85A30DEF821004353C7 /* CommentsUIComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6273A85930DEF81B004353C7 /* CommentsUIComposer.swift */; };
 		627CF4923023D6AF001438AA /* EssentialFeed.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 627CF4903023D6AF001438AA /* EssentialFeed.framework */; };
 		627CF4933023D6AF001438AA /* EssentialFeed.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 627CF4903023D6AF001438AA /* EssentialFeed.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		627CF4943023D6AF001438AA /* EssentialFeediOS.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 627CF4913023D6AF001438AA /* EssentialFeediOS.framework */; };
@@ -95,6 +97,8 @@
 		6226177F30D8009200E469B9 /* FeedAcceptanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedAcceptanceTests.swift; sourceTree = "<group>"; };
 		6226178030D8009200E469B9 /* FeedUIIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedUIIntegrationTests.swift; sourceTree = "<group>"; };
 		6226178130D8009200E469B9 /* SceneDelegateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegateTests.swift; sourceTree = "<group>"; };
+		6273A85730DEF737004353C7 /* CommentsUIIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentsUIIntegrationTests.swift; sourceTree = "<group>"; };
+		6273A85930DEF81B004353C7 /* CommentsUIComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentsUIComposer.swift; sourceTree = "<group>"; };
 		627CF4903023D6AF001438AA /* EssentialFeed.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = EssentialFeed.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		627CF4913023D6AF001438AA /* EssentialFeediOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = EssentialFeediOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		62A723D23023CEAB00B27B99 /* EssentialApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EssentialApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -130,6 +134,7 @@
 				6226175830D8008200E469B9 /* CombineHelpers.swift */,
 				6226175A30D8008200E469B9 /* LoadResourcePresentationAdapter.swift */,
 				6226175B30D8008200E469B9 /* FeedUIComposer.swift */,
+				6273A85930DEF81B004353C7 /* CommentsUIComposer.swift */,
 				6226175C30D8008200E469B9 /* FeedViewAdapter.swift */,
 				6226175F30D8008200E469B9 /* LaunchScreen.storyboard */,
 				6226176030D8008200E469B9 /* SceneDelegate.swift */,
@@ -167,6 +172,7 @@
 				6226177E30D8009200E469B9 /* EssentialAppTests-Bridging-Header.h */,
 				6226177F30D8009200E469B9 /* FeedAcceptanceTests.swift */,
 				6226178030D8009200E469B9 /* FeedUIIntegrationTests.swift */,
+				6273A85730DEF737004353C7 /* CommentsUIIntegrationTests.swift */,
 				6226178130D8009200E469B9 /* SceneDelegateTests.swift */,
 			);
 			path = EssentialAppTests;
@@ -314,6 +320,7 @@
 				6226176B30D8008200E469B9 /* FeedViewAdapter.swift in Sources */,
 				6226176C30D8008200E469B9 /* SceneDelegate.swift in Sources */,
 				6226176D30D8008200E469B9 /* WeakRefVirtualProxy.swift in Sources */,
+				6273A85A30DEF821004353C7 /* CommentsUIComposer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -339,6 +346,7 @@
 				6226179230D8009200E469B9 /* FeedAcceptanceTests.swift in Sources */,
 				6226179330D8009200E469B9 /* FeedUIIntegrationTests.swift in Sources */,
 				6226179430D8009200E469B9 /* SceneDelegateTests.swift in Sources */,
+				6273A85830DEF744004353C7 /* CommentsUIIntegrationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
