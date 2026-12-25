@@ -592,10 +592,9 @@
 		6226174930D8006200E469B9 /* EssentialFeediOSTests */ = {
 			isa = PBXGroup;
 			children = (
-				6226173D30D8006200E469B9 /* Helpers */,
-				6226174630D8006200E469B9 /* snapshots */,
 				6226174730D8006200E469B9 /* EssentialFeediOSTests-Bridging-Header.h */,
-				6226174830D8006200E469B9 /* FeedSnapshotTests.swift */,
+				6226173D30D8006200E469B9 /* Helpers */,
+				6279573130DE70DA00CC3F5F /* Feed UI */,
 			);
 			path = EssentialFeediOSTests;
 			sourceTree = "<group>";
@@ -634,6 +633,15 @@
 				622616EE30D7BB5B00E469B9 /* FeedItemsMapperTests.swift */,
 			);
 			path = "Feed API";
+			sourceTree = "<group>";
+		};
+		6279573130DE70DA00CC3F5F /* Feed UI */ = {
+			isa = PBXGroup;
+			children = (
+				6226174630D8006200E469B9 /* snapshots */,
+				6226174830D8006200E469B9 /* FeedSnapshotTests.swift */,
+			);
+			path = "Feed UI";
 			sourceTree = "<group>";
 		};
 		627C4D9B2FE46B4000627A62 /* Feed Cache */ = {
