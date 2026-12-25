@@ -36,7 +36,9 @@ public final class FeedImageCellController: NSObject, UITableViewDataSource, UIT
         cell?.locationLabel.text = model.location
         cell?.locationContainer.isHidden = !model.hasLocation
         cell?.descriptionLabel.text = model.description
-        cell?.onRetry = delegate.didRequestImage
+        cell?.onRetry = { [weak self] in
+            self?.delegate.didRequestImage()
+        }
         cell?.onReuse = { [weak self] in
             self?.releaseCellForReuse()
         }
