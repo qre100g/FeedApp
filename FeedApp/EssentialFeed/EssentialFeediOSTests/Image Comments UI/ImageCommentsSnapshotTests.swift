@@ -31,7 +31,7 @@ final class ImageCommentsSnapshotTests: XCTestCase {
         return controller
     }
     
-    private func listWithComments() -> [ImageCommentCellController] {
+    private func listWithComments() -> [CellController] {
         return [
             ImageCommentViewModel(
                 message: "The East Side Gallery is an open-air gallery in Berlin. It consists of a series of murals painted directly on a 1,316 m long remnant of the Berlin Wall, located near the centre of Berlin, on Mühlenstraße in Friedrichshain-Kreuzberg. The gallery has official status as a Denkmal, or heritage-protected landmark.",
@@ -45,7 +45,7 @@ final class ImageCommentsSnapshotTests: XCTestCase {
             ),
             ImageCommentViewModel(message: "a long long long message", date: "3 sec ago", username: "a username")
         ].map { model in
-            ImageCommentCellController(model: model)
+            CellController(ImageCommentCellController(model: model))
         }
     }
     
