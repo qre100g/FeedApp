@@ -9,6 +9,10 @@
 /* Begin PBXBuildFile section */
 		080EDEFB21B6DA7E00813479 /* EssentialFeed.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 080EDEF121B6DA7E00813479 /* EssentialFeed.framework */; };
 		080EDF0C21B6DAE800813479 /* FeedItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080EDF0B21B6DAE800813479 /* FeedItem.swift */; };
+		620254B430DE545E00B4FD0D /* ImageCommentsPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620254B330DE545700B4FD0D /* ImageCommentsPresenter.swift */; };
+		620254B730DE548000B4FD0D /* ImageCommentsPresenterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620254B630DE547700B4FD0D /* ImageCommentsPresenterTests.swift */; };
+		620254B930DE555900B4FD0D /* ImageComments.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 620254B830DE555900B4FD0D /* ImageComments.xcstrings */; };
+		620254BB30DE564600B4FD0D /* ImageCommentsLocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620254BA30DE563B00B4FD0D /* ImageCommentsLocalizationTests.swift */; };
 		620377132FEAEB2B008FB516 /* CoreDataFeedStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620377122FEAEB21008FB516 /* CoreDataFeedStoreTests.swift */; };
 		620C133F30D6D4BE007EFF53 /* ImageCommentsMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620C133E30D6D4BA007EFF53 /* ImageCommentsMapper.swift */; };
 		620C134130D6D909007EFF53 /* ImageComment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620C134030D6D906007EFF53 /* ImageComment.swift */; };
@@ -166,6 +170,10 @@
 		080EDEFA21B6DA7E00813479 /* EssentialFeedTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EssentialFeedTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		080EDF0121B6DA7E00813479 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		080EDF0B21B6DAE800813479 /* FeedItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedItem.swift; sourceTree = "<group>"; };
+		620254B330DE545700B4FD0D /* ImageCommentsPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCommentsPresenter.swift; sourceTree = "<group>"; };
+		620254B630DE547700B4FD0D /* ImageCommentsPresenterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCommentsPresenterTests.swift; sourceTree = "<group>"; };
+		620254B830DE555900B4FD0D /* ImageComments.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = ImageComments.xcstrings; sourceTree = "<group>"; };
+		620254BA30DE563B00B4FD0D /* ImageCommentsLocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCommentsLocalizationTests.swift; sourceTree = "<group>"; };
 		620377122FEAEB21008FB516 /* CoreDataFeedStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataFeedStoreTests.swift; sourceTree = "<group>"; };
 		620C133E30D6D4BA007EFF53 /* ImageCommentsMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCommentsMapper.swift; sourceTree = "<group>"; };
 		620C134030D6D906007EFF53 /* ImageComment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageComment.swift; sourceTree = "<group>"; };
@@ -344,6 +352,7 @@
 		080EDEF321B6DA7E00813479 /* EssentialFeed */ = {
 			isa = PBXGroup;
 			children = (
+				620254B230DE544000B4FD0D /* Image Comments Presentation */,
 				6297B81230DC2E4C00573E0F /* Shared Presentation */,
 				080EDF1021B6DFA200813479 /* Feed Feature */,
 				6248EA822FDD83AE00010959 /* Feed API */,
@@ -360,6 +369,7 @@
 		080EDEFE21B6DA7E00813479 /* EssentialFeedTests */ = {
 			isa = PBXGroup;
 			children = (
+				620254B530DE546B00B4FD0D /* Image Comments Presentation */,
 				6297B81330DC2E6E00573E0F /* Shared Presentation */,
 				6226171430D7FFEF00E469B9 /* Helpers */,
 				6248EA832FDD8AE500010959 /* Feed API */,
@@ -383,6 +393,24 @@
 				623F1947301527FB00F26027 /* FeedImageDataLoader.swift */,
 			);
 			path = "Feed Feature";
+			sourceTree = "<group>";
+		};
+		620254B230DE544000B4FD0D /* Image Comments Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				620254B830DE555900B4FD0D /* ImageComments.xcstrings */,
+				620254B330DE545700B4FD0D /* ImageCommentsPresenter.swift */,
+			);
+			path = "Image Comments Presentation";
+			sourceTree = "<group>";
+		};
+		620254B530DE546B00B4FD0D /* Image Comments Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				620254BA30DE563B00B4FD0D /* ImageCommentsLocalizationTests.swift */,
+				620254B630DE547700B4FD0D /* ImageCommentsPresenterTests.swift */,
+			);
+			path = "Image Comments Presentation";
 			sourceTree = "<group>";
 		};
 		620C134230D6E9C5007EFF53 /* Shared API */ = {
@@ -900,6 +928,7 @@
 			files = (
 				6297B81830DC3AA300573E0F /* Shared.xcstrings in Resources */,
 				62E8E0DC3013FCF60014856C /* Feed.xcstrings in Resources */,
+				620254B930DE555900B4FD0D /* ImageComments.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -980,6 +1009,7 @@
 				62DD882930149AAC00B420B0 /* FeedImagePresenter.swift in Sources */,
 				62E8E0E23013FDCD0014856C /* ResourceErrorViewModel.swift in Sources */,
 				620C134130D6D909007EFF53 /* ImageComment.swift in Sources */,
+				620254B430DE545E00B4FD0D /* ImageCommentsPresenter.swift in Sources */,
 				622616F530D7F76300E469B9 /* FeedImageDataMapper.swift in Sources */,
 				080EDF0C21B6DAE800813479 /* FeedItem.swift in Sources */,
 				62CE745D302768AC002241D4 /* FeedImageDataCache.swift in Sources */,
@@ -1003,6 +1033,7 @@
 				62C5BD852FE9C57F00B475AB /* XCTestCase+FailableInsertFeedStoreSpecs.swift in Sources */,
 				620FA198301BC0D4004CF498 /* CacheFeedImageDataUseCaseTests.swift in Sources */,
 				6247CC382FE724E200F943E0 /* FeedStoreSpy.swift in Sources */,
+				620254B730DE548000B4FD0D /* ImageCommentsPresenterTests.swift in Sources */,
 				622616F130D7C42E00E469B9 /* ImageCommentsMapperTests.swift in Sources */,
 				62EB8D702FDDDE1500940DB5 /* URLSessionHTTPClientTests.swift in Sources */,
 				62C5BD872FE9C68400B475AB /* XCTestCase+FailableDeleteFeedStoreSpecs.swift in Sources */,
@@ -1013,6 +1044,7 @@
 				620FA19A301BD132004CF498 /* CoreDataFeedImageDataStoreTests.swift in Sources */,
 				6297B81A30DC4A7400573E0F /* SharedLocalizationTests.swift in Sources */,
 				6247CC352FE7241600F943E0 /* LoadFeedFromCacheUseCaseTests.swift in Sources */,
+				620254BB30DE564600B4FD0D /* ImageCommentsLocalizationTests.swift in Sources */,
 				62C5BD7F2FE9BFB300B475AB /* FeedStoreSpecs.swift in Sources */,
 				622616F330D7F67200E469B9 /* FeedImageDataMapperTests.swift in Sources */,
 				6226171530D7FFEF00E469B9 /* SharedTestHelpers.swift in Sources */,
