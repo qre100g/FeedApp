@@ -38,19 +38,19 @@ final class CommentsUIIntegrationTests: XCTestCase {
         XCTAssertEqual(loader.loadCommentsCallCount, 3, "Expected no loading request after view reappeared")
     }
     
-    func test_loadingFeedIndicator_isVisibleWhileLoadingFeed() {
+    func test_loadingCommentsIndicator_isVisibleWhileLoadingComments() {
         let (sut, loader) = makeSUT()
 
         sut.simulateViewAppearance()
         XCTAssertTrue(sut.isShowingLoadingIndicator, "Expected loading indicator once the view is appeared")
         
-        loader.completeFeedLoading(at: 0)
-        XCTAssertFalse(sut.isShowingLoadingIndicator, "Expected no loading indicator after feed is loaded")
+        loader.completeCommentLoading(at: 0)
+        XCTAssertFalse(sut.isShowingLoadingIndicator, "Expected no loading indicator after comment loaded")
         
         sut.simulateUserInitiatedReload()
         XCTAssertTrue(sut.isShowingLoadingIndicator, "Expected loading indicator once the user initiated reload")
         
-        loader.completeFeedLoadingWithError(at: 1)
+        loader.completeCommentLoadingWithError(at: 1)
         XCTAssertFalse(sut.isShowingLoadingIndicator, "Expected no loading indicator once the user initiated loading is completed")
     }
     
@@ -64,11 +64,11 @@ final class CommentsUIIntegrationTests: XCTestCase {
         sut.simulateViewAppearance()
         assertThat(sut, isRendering: [])
         
-        loader.completeFeedLoading(with: [image0], at: 0)
+        loader.completeCommentLoading(with: [image0], at: 0)
         assertThat(sut, isRendering: [image0])
         
         sut.simulateUserInitiatedReload()
-        loader.completeFeedLoading(with: [image0, image1, image2, image3], at: 1)
+        loader.completeCommentLoading(with: [image0, image1, image2, image3], at: 1)
         assertThat(sut, isRendering: [image0, image1, image2, image3])
     }
     
@@ -78,11 +78,11 @@ final class CommentsUIIntegrationTests: XCTestCase {
         let (sut, loader) = makeSUT()
         
         sut.simulateViewAppearance()
-        loader.completeFeedLoading(with: [image0, image1], at: 0)
+        loader.completeCommentLoading(with: [image0, image1], at: 0)
         assertThat(sut, isRendering: [image0, image1])
         
         sut.simulateUserInitiatedReload()
-        loader.completeFeedLoading(with: [], at: 1)
+        loader.completeCommentLoading(with: [], at: 1)
         assertThat(sut, isRendering: [])
     }
     
@@ -93,21 +93,21 @@ final class CommentsUIIntegrationTests: XCTestCase {
         sut.simulateViewAppearance()
         assertThat(sut, isRendering: [])
         
-        loader.completeFeedLoading(with: [image], at: 0)
+        loader.completeCommentLoading(with: [image], at: 0)
         assertThat(sut, isRendering: [image])
         
         sut.simulateUserInitiatedReload()
-        loader.completeFeedLoadingWithError(at: 1)
+        loader.completeCommentLoadingWithError(at: 1)
         assertThat(sut, isRendering: [image])
     }
     
-    func test_loadFeedCompletion_rendersErrorMessageOnErrorUntilNextReload() {
+    func test_loadCommentCompletion_rendersErrorMessageOnErrorUntilNextReload() {
         let (sut, loader) = makeSUT()
         
         sut.simulateViewAppearance()
         XCTAssertEqual(sut.errorMessage, nil)
         
-        loader.completeFeedLoadingWithError()
+        loader.completeCommentLoadingWithError()
         XCTAssertEqual(sut.errorMessage, loadError)
         
         sut.simulateUserInitiatedReload()
@@ -120,20 +120,20 @@ final class CommentsUIIntegrationTests: XCTestCase {
         sut.simulateViewAppearance()
         XCTAssertEqual(sut.errorMessage, nil)
         
-        loader.completeFeedLoadingWithError(at: 0)
+        loader.completeCommentLoadingWithError(at: 0)
         XCTAssertEqual(sut.errorMessage, loadError)
         
         sut.simulateErrorViewTap()
         XCTAssertEqual(sut.errorMessage, nil)
     }
     
-    func test_loadFeedCompletion_dispatchesFromBackgroundToMainThread() {
+    func test_loadCommentCompletion_dispatchesFromBackgroundToMainThread() {
         let (sut, loader) = makeSUT()
         sut.simulateViewAppearance()
         
         let exp = expectation(description: "Wait for background queue")
         DispatchQueue.global().async {
-            loader.completeFeedLoading()
+            loader.completeCommentLoading()
             exp.fulfill()
         }
         
@@ -181,11 +181,11 @@ extension CommentsUIIntegrationTests {
             return publisher.eraseToAnyPublisher()
         }
         
-        func completeFeedLoading(with images: [FeedImage] = [], at index: Int = 0) {
+        func completeCommentLoading(with images: [FeedImage] = [], at index: Int = 0) {
             feedRequests[index].send(images)
         }
         
-        func completeFeedLoadingWithError(at index: Int = 0) {
+        func completeCommentLoadingWithError(at index: Int = 0) {
             let error = NSError(domain: "any-domain", code: 0)
             feedRequests[index].send(completion: .failure(error))
         }
