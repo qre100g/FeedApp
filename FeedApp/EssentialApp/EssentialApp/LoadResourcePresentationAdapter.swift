@@ -9,10 +9,10 @@ import EssentialFeed
 import EssentialFeediOS
 import Combine
 
-final class LoadResourcePresentationAdapter<Resource, Adapter: ResourceView> {
+final class LoadResourcePresentationAdapter<Resource, View: ResourceView> {
     
     private let loader: () -> AnyPublisher<Resource, Error>
-    var presenter: LoadResourcePresenter<Resource, Adapter>?
+    var presenter: LoadResourcePresenter<Resource, View>?
     private var cancellable: AnyCancellable?
     
     init(loader: @escaping () -> AnyPublisher<Resource, Error>) {
