@@ -3,7 +3,6 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25073"/>
-        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -16,35 +15,9 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <view key="tableHeaderView" contentMode="scaleToFill" id="zKS-oO-Xfk" userLabel="ErrorVIew" customClass="ErrorView" customModule="EssentialFeediOS" customModuleProvider="target">
-                            <rect key="frame" x="0.0" y="0.0" width="393" height="128"/>
-                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            <subviews>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2oX-pI-1xW">
-                                    <rect key="frame" x="0.0" y="0.0" width="393" height="128"/>
-                                    <gestureRecognizers/>
-                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                    <nil key="textColor"/>
-                                    <nil key="highlightedColor"/>
-                                </label>
-                            </subviews>
-                            <viewLayoutGuide key="safeArea" id="SM7-YI-VvO"/>
-                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                            <gestureRecognizers/>
-                            <constraints>
-                                <constraint firstItem="2oX-pI-1xW" firstAttribute="leading" secondItem="SM7-YI-VvO" secondAttribute="leading" id="EXo-wF-3cT"/>
-                                <constraint firstItem="SM7-YI-VvO" firstAttribute="bottom" secondItem="2oX-pI-1xW" secondAttribute="bottom" id="UIf-0z-5kW"/>
-                                <constraint firstItem="2oX-pI-1xW" firstAttribute="top" secondItem="SM7-YI-VvO" secondAttribute="top" id="pH5-bp-5z0"/>
-                                <constraint firstItem="SM7-YI-VvO" firstAttribute="trailing" secondItem="2oX-pI-1xW" secondAttribute="trailing" id="rZd-7M-pBB"/>
-                            </constraints>
-                            <connections>
-                                <outlet property="label" destination="2oX-pI-1xW" id="h6y-QG-Ryk"/>
-                                <outletCollection property="gestureRecognizers" destination="BN0-90-aIn" appends="YES" id="nRu-O5-2cx"/>
-                            </connections>
-                        </view>
                         <prototypes>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="FeedImageCell" rowHeight="580" id="QTY-fI-7U0" customClass="FeedImageCell" customModule="EssentialFeediOS" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="178" width="393" height="580"/>
+                                <rect key="frame" x="0.0" y="50" width="393" height="580"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="QTY-fI-7U0" id="oYx-JL-a1Q">
                                     <rect key="frame" x="0.0" y="0.0" width="393" height="580"/>
@@ -163,16 +136,9 @@
                             <action selector="refresh" destination="2Rm-s5-mOw" eventType="valueChanged" id="aqP-k0-5WV"/>
                         </connections>
                     </refreshControl>
-                    <connections>
-                        <outlet property="errorView" destination="zKS-oO-Xfk" id="6Qv-Ot-B6I"/>
-                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="NXv-GG-oxQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-                <tapGestureRecognizer id="BN0-90-aIn">
-                    <connections>
-                        <action selector="hideMessageAnimated" destination="zKS-oO-Xfk" id="3JT-Ic-IeH"/>
-                    </connections>
-                </tapGestureRecognizer>
+                <tapGestureRecognizer id="BN0-90-aIn"/>
             </objects>
             <point key="canvasLocation" x="-389" y="-547"/>
         </scene>

@@ -15,7 +15,7 @@ public final class ListViewController: UITableViewController, UITableViewDataSou
     
     private var loadingControllers = [IndexPath: CellController]()
     
-    @IBOutlet public private(set) var errorView: ErrorView?
+    public private(set) var errorView = ErrorView()
     
     private var tableModel = [CellController]() {
         didSet {
@@ -26,9 +26,32 @@ public final class ListViewController: UITableViewController, UITableViewDataSou
     public override func viewDidLoad() {
         super.viewDidLoad()
         
+        configureErrorView()
         onViewAppearing = { [weak self] vc in
             self?.refresh()
             vc.onViewAppearing = nil
+        }
+    }
+    
+    private func configureErrorView() {
+        let containerView = UIView()
+        containerView.backgroundColor = .clear
+        containerView.addSubview(errorView)
+        
+        errorView.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            errorView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
+            errorView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
+            errorView.topAnchor.constraint(equalTo: containerView.topAnchor),
+            errorView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor)
+        ])
+        
+        tableView.tableHeaderView = containerView
+        
+        errorView.onHide = { [weak self] in
+            self?.tableView.beginUpdates()
+            self?.tableView.sizeTableHeaderToFit()
+            self?.tableView.endUpdates()
         }
     }
     
@@ -54,7 +77,7 @@ public final class ListViewController: UITableViewController, UITableViewDataSou
     }
     
     public func display(_ viewModel: ResourceErrorViewModel) {
-        errorView?.message = viewModel.message
+        errorView.message = viewModel.message
     }
     
     @IBAction func refresh() {

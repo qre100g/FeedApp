@@ -15,7 +15,7 @@ extension ListViewController {
     }
     
     var errorMessage: String? {
-        return errorView?.message
+        return errorView.message
     }
     
     func renderedFeedImageData(at index: Int) -> Data? {
@@ -40,6 +40,10 @@ extension ListViewController {
     
     func simulateUserInitiatedFeedReload() {
         refreshControl?.simulatePullToRefresh()
+    }
+    
+    func simulateErrorViewTap() {
+        errorView.simulateTap()
     }
     
     func numberOfRenderedFeedImageViews() -> Int {
