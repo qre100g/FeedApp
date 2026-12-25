@@ -21,15 +21,30 @@ final class FeedViewAdapter: ResourceView {
     
     func display(_ viewModel: FeedViewModel) {
         controller?.display(viewModel.feed.map { model in
-            let adapter = FeedImageDataLoaderPresentationAdapter<WeakRefVirtualProxy<FeedImageCellController>, UIImage>(loader: loader, model: model)
-            let view = FeedImageCellController(delegate: adapter)
             
-            adapter.presenter = FeedImagePresenter(
-                view: WeakRefVirtualProxy(view),
-                imageTransformer: UIImage.init
+            let adapter = LoadResourcePresentationAdapter<Data, WeakRefVirtualProxy<FeedImageCellController>>(loader: { self.loader(model.url) })
+            let view = FeedImageCellController(
+                model: FeedImagePresenter<FeedImageCellController, UIImage>.map(model),
+                delegate: adapter
             )
+            
+            let presenter = LoadResourcePresenter<Data, WeakRefVirtualProxy<FeedImageCellController>>(
+                resourceView: WeakRefVirtualProxy(view),
+                loadingView: WeakRefVirtualProxy(view),
+                errorView: WeakRefVirtualProxy(view)
+            ) { data in
+                guard let image = UIImage(data: data) else {
+                    throw InvalidImageData()
+                }
+
+                return image
+            }
+            
+            adapter.presenter = presenter
             
             return view
         })
     }
 }
+
+private struct InvalidImageData: Error {}

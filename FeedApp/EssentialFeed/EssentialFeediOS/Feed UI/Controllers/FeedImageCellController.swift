@@ -13,18 +13,28 @@ public protocol FeedImageCellControllerDelegate {
     func didCancelImageRequest()
 }
 
-public final class FeedImageCellController: FeedImageView {
+public final class FeedImageCellController: FeedImageView, ResourceView, ResourceLoadingView, ResourceErrorView {
+    public typealias ResourceViewModel = UIImage
 
     private var cell: FeedImageCell?
     private let delegate: FeedImageCellControllerDelegate
+    private let model: FeedImageViewModel<UIImage>
 
-    public init(delegate: FeedImageCellControllerDelegate) {
+    public init(model: FeedImageViewModel<UIImage>, delegate: FeedImageCellControllerDelegate) {
+        self.model = model
         self.delegate = delegate
     }
     
     func view(in tableView: UITableView) -> UITableViewCell {
         self.cell = tableView.dequeueReusableCell()
         delegate.didRequestImage()
+        cell?.locationLabel.text = model.location
+        cell?.locationContainer.isHidden = !model.hasLocation
+        cell?.descriptionLabel.text = model.description
+        cell?.onRetry = delegate.didRequestImage
+        cell?.onReuse = { [weak self] in
+            self?.releaseCellForReuse()
+        }
         return cell!
     }
     
@@ -38,16 +48,18 @@ public final class FeedImageCellController: FeedImageView {
     }
     
     public func display(_ model: FeedImageViewModel<UIImage>) {
-        cell?.locationLabel.text = model.location
-        cell?.locationContainer.isHidden = !model.hasLocation
-        cell?.descriptionLabel.text = model.description
-        cell?.onRetry = delegate.didRequestImage
-        cell?.onReuse = { [weak self] in
-            self?.releaseCellForReuse()
-        }
-        cell?.feedImageContainer.isShimmering = model.isLoading
-        cell?.feedImageView.setImageAnimated(model.image)
-        cell?.feedImageRetryButton.isHidden = !model.shouldRetry
+    }
+    
+    public func display(_ viewModel: ResourceLoadingViewModel) {
+        cell?.feedImageContainer.isShimmering = viewModel.isLoading
+    }
+    
+    public func display(_ viewModel: ResourceErrorViewModel) {
+        cell?.feedImageRetryButton.isHidden = viewModel.message == nil
+    }
+    
+    public func display(_ viewModel: UIImage) {
+        cell?.feedImageView.setImageAnimated(viewModel)
     }
     
     private func releaseCellForReuse() {

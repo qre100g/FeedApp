@@ -5,6 +5,7 @@
 //  Created by Mukesh Kondreddy on 12/07/26.
 //
 
+import Foundation
 import EssentialFeed
 import EssentialFeediOS
 import Combine
@@ -39,5 +40,16 @@ final class LoadResourcePresentationAdapter<Resource, View: ResourceView> {
 extension LoadResourcePresentationAdapter: FeedViewControllerDelegate where Resource == [FeedImage] {
     func didRequestFeedRefresh() {
         loadResource()
+    }
+}
+
+extension LoadResourcePresentationAdapter: FeedImageCellControllerDelegate where Resource == Data {
+    func didRequestImage() {
+        loadResource()
+    }
+    
+    func didCancelImageRequest() {
+        cancellable?.cancel()
+        cancellable = nil
     }
 }
