@@ -8,7 +8,7 @@
 import UIKit
 import EssentialFeed
 
-public final class ListViewController: UITableViewController, UITableViewDataSourcePrefetching, ResourceLoadingView, ResourceErrorView {
+public final class ListViewController: UITableViewController {
 
     public var onRefresh: (() -> Void)?
     private var onViewAppearing: ((ListViewController) -> Void)?
@@ -72,15 +72,7 @@ public final class ListViewController: UITableViewController, UITableViewDataSou
         snapshot.appendItems(cellControllers, toSection: 0)
         datasource.applySnapshotUsingReloadData(snapshot)
     }
-    
-    public func display(_ viewModel: ResourceLoadingViewModel) {
-        refreshControl?.update(isRefreshing: viewModel.isLoading)
-    }
-    
-    public func display(_ viewModel: ResourceErrorViewModel) {
-        errorView.message = viewModel.message
-    }
-    
+
     @IBAction func refresh() {
         onRefresh?()
     }
@@ -94,7 +86,13 @@ public final class ListViewController: UITableViewController, UITableViewDataSou
         controller?.delegate?.tableView?(tableView, didEndDisplaying: cell, forRowAt: indexPath)
     }
     
-    // MARK: - UITableViewDataSourcePrefetching
+    private func cellController(at indexPath: IndexPath) -> CellController? {
+        return datasource.itemIdentifier(for: indexPath)
+    }
+
+}
+
+extension ListViewController: UITableViewDataSourcePrefetching {
 
     public func tableView(_ tableView: UITableView, prefetchRowsAt indexPaths: [IndexPath]) {
         indexPaths.forEach { indexPath in
@@ -109,24 +107,16 @@ public final class ListViewController: UITableViewController, UITableViewDataSou
             controller?.datasourcePrefetching?.tableView?(tableView, cancelPrefetchingForRowsAt: [indexPath])
         }
     }
-    
-    private func cellController(at indexPath: IndexPath) -> CellController? {
-        return datasource.itemIdentifier(for: indexPath)
-    }
-
 }
 
+extension ListViewController: ResourceLoadingView {
+    public func display(_ viewModel: ResourceLoadingViewModel) {
+        refreshControl?.update(isRefreshing: viewModel.isLoading)
+    }
+}
 
-extension UITableView {
-    func sizeTableHeaderToFit() {
-        guard let header = tableHeaderView else { return }
-        
-        let size = header.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize)
-        
-        let needsFrameUpdate = header.frame.height != size.height
-        if needsFrameUpdate {
-            header.frame.size.height = size.height
-            tableHeaderView = header
-        }
+extension ListViewController: ResourceErrorView {
+    public func display(_ viewModel: ResourceErrorViewModel) {
+        errorView.message = viewModel.message
     }
 }

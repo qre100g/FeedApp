@@ -70,6 +70,7 @@
 		6248EA7F2FDD836500010959 /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6248EA7E2FDD835A00010959 /* HTTPClient.swift */; };
 		6248EA812FDD838F00010959 /* FeedItemsMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6248EA802FDD838900010959 /* FeedItemsMapper.swift */; };
 		6273A85330DEBC5D004353C7 /* CellController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6273A85230DEBC5D004353C7 /* CellController.swift */; };
+		6273A85530DEEFA5004353C7 /* UITableView+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6273A85430DEEF99004353C7 /* UITableView+Helpers.swift */; };
 		62762A5C2FEFED0300030C8B /* EssentialFeediOS.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 62762A512FEFED0200030C8B /* EssentialFeediOS.framework */; };
 		6279573830DE76CF00CC3F5F /* ListSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6279573730DE76C200CC3F5F /* ListSnapshotTests.swift */; };
 		6279573C30DE79C400CC3F5F /* ImageCommentsSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6279573B30DE79BE00CC3F5F /* ImageCommentsSnapshotTests.swift */; };
@@ -228,6 +229,7 @@
 		6248EA7E2FDD835A00010959 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
 		6248EA802FDD838900010959 /* FeedItemsMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedItemsMapper.swift; sourceTree = "<group>"; };
 		6273A85230DEBC5D004353C7 /* CellController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CellController.swift; sourceTree = "<group>"; };
+		6273A85430DEEF99004353C7 /* UITableView+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITableView+Helpers.swift"; sourceTree = "<group>"; };
 		62762A512FEFED0200030C8B /* EssentialFeediOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = EssentialFeediOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		62762A5B2FEFED0300030C8B /* EssentialFeediOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EssentialFeediOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		62762A682FEFEE7C00030C8B /* CI_iOS.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = CI_iOS.xctestplan; path = ../CI_iOS.xctestplan; sourceTree = "<group>"; };
@@ -634,6 +636,14 @@
 			path = "Feed API";
 			sourceTree = "<group>";
 		};
+		6273A85630DEF04B004353C7 /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				6273A85430DEEF99004353C7 /* UITableView+Helpers.swift */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
 		6279573130DE70DA00CC3F5F /* Feed UI */ = {
 			isa = PBXGroup;
 			children = (
@@ -664,6 +674,7 @@
 		6279573430DE762700CC3F5F /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				6273A85630DEF04B004353C7 /* Helpers */,
 				6226172230D8005800E469B9 /* ListViewController.swift */,
 				6273A85230DEBC5D004353C7 /* CellController.swift */,
 			);
@@ -1167,6 +1178,7 @@
 				6226173230D8005800E469B9 /* UIImageView+Animations.swift in Sources */,
 				6226173330D8005800E469B9 /* UIRefreshControl+Helpers.swift in Sources */,
 				6226173430D8005800E469B9 /* UITableView+Dequeueing.swift in Sources */,
+				6273A85530DEEFA5004353C7 /* UITableView+Helpers.swift in Sources */,
 				6273A85330DEBC5D004353C7 /* CellController.swift in Sources */,
 				6226173530D8005800E469B9 /* UIView+Shimmering.swift in Sources */,
 				6226173630D8005800E469B9 /* ErrorView.swift in Sources */,
