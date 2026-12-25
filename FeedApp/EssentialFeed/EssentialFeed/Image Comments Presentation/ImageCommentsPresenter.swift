@@ -36,8 +36,15 @@ public final class ImageCommentsPresenter {
         )
     }
     
-    public static func map(_ comments: [ImageComment]) -> ImageCommentsViewModel {
+    public static func map(
+        _ comments: [ImageComment],
+        currentDate: Date = .now,
+        calendar: Calendar = .current,
+        locale: Locale = .current
+    ) -> ImageCommentsViewModel {
         let dateFormatter = RelativeDateTimeFormatter()
+        dateFormatter.calendar = calendar
+        dateFormatter.locale = locale
 
         return ImageCommentsViewModel(
             comments: comments.map(
