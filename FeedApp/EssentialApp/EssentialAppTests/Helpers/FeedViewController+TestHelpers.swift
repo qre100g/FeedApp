@@ -10,6 +10,12 @@ import EssentialFeediOS
 
 extension ListViewController {
     
+    public override func loadViewIfNeeded() {
+        super.loadViewIfNeeded()
+        
+        tableView.frame = CGRect(x: 0, y: 0, width: 1, height: 1)
+    }
+    
     var isShowingLoadingIndicator: Bool {
         refreshControl?.isRefreshing == true
     }
@@ -47,7 +53,7 @@ extension ListViewController {
     }
     
     func numberOfRenderedFeedImageViews() -> Int {
-        tableView(tableView, numberOfRowsInSection: feedImagesSection)
+        tableView.numberOfSections == 0 ? 0 : tableView.numberOfRows(inSection: 0)
     }
     
     func feedImageView(at index: Int = 0) -> UITableViewCell? {

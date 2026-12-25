@@ -38,7 +38,7 @@ final class FeedViewAdapter: ResourceView {
             
             adapter.presenter = presenter
             
-            return CellController(view)
+            return CellController(id: model, view)
         })
     }
 }

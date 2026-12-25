@@ -78,7 +78,7 @@ private extension ListViewController {
         let cellControllers = images.map { image in
             let controller = FeedImageCellController(model: image.viewModel, delegate: image)
             image.controller = controller
-            return CellController(controller)
+            return CellController(id: UUID(), controller)
         }
         
         display(cellControllers)

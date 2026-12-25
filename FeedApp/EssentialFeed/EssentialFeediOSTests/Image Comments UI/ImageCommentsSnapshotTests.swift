@@ -46,7 +46,7 @@ final class ImageCommentsSnapshotTests: XCTestCase {
             ),
             ImageCommentViewModel(message: "a long long long message", date: "3 sec ago", username: "a username")
         ].map { model in
-            CellController(ImageCommentCellController(model: model))
+            CellController(id: UUID(), ImageCommentCellController(model: model))
         }
     }
     
