@@ -190,23 +190,6 @@ extension CommentsUIIntegrationTests {
 
 extension CommentsUIIntegrationTests {
     
-    struct DummyView: ResourceView {
-        typealias ResourceViewModel = String
-        
-        func display(_ viewModel: String) {}
-    }
-    
-    var commentsViewTitle: String {
-        ImageCommentsPresenter.title
-    }
-    
-    var loadError: String {
-        LoadResourcePresenter<String, DummyView>.loadError
-    }
-}
-
-extension CommentsUIIntegrationTests {
-    
     func assertThat(
         _ sut: ListViewController,
         isRendering comments: [ImageComment],

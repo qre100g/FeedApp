@@ -23,3 +23,21 @@ func anyNSError() -> NSError {
 func uniqueFeed() -> [FeedImage] {
     [FeedImage(id: UUID(), description: "any", location: "any", url: anyURL())]
 }
+
+var feedTitle: String {
+    FeedPresenter.title
+}
+
+var loadError: String {
+    LoadResourcePresenter<String, DummyView>.loadError
+}
+
+var commentsViewTitle: String {
+    ImageCommentsPresenter.title
+}
+
+struct DummyView: ResourceView {
+    typealias ResourceViewModel = String
+    
+    func display(_ viewModel: String) {}
+}

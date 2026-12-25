@@ -20,7 +20,6 @@
 		6226178430D8009200E469B9 /* FeedImageCell+TestHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226176F30D8009200E469B9 /* FeedImageCell+TestHelpers.swift */; };
 		6226178530D8009200E469B9 /* FeedUIIntegrationTests+Assertions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226177030D8009200E469B9 /* FeedUIIntegrationTests+Assertions.swift */; };
 		6226178630D8009200E469B9 /* FeedUIIntegrationTests+LoaderSpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226177130D8009200E469B9 /* FeedUIIntegrationTests+LoaderSpy.swift */; };
-		6226178730D8009200E469B9 /* FeedUIIntegrationTests+Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226177230D8009200E469B9 /* FeedUIIntegrationTests+Localization.swift */; };
 		6226178830D8009200E469B9 /* ListViewController+TestHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226177330D8009200E469B9 /* ListViewController+TestHelpers.swift */; };
 		6226178930D8009200E469B9 /* HTTPClientStub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226177430D8009200E469B9 /* HTTPClientStub.swift */; };
 		6226178A30D8009200E469B9 /* InMemoryFeedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6226177530D8009200E469B9 /* InMemoryFeedStore.swift */; };
@@ -84,7 +83,6 @@
 		6226176F30D8009200E469B9 /* FeedImageCell+TestHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FeedImageCell+TestHelpers.swift"; sourceTree = "<group>"; };
 		6226177030D8009200E469B9 /* FeedUIIntegrationTests+Assertions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FeedUIIntegrationTests+Assertions.swift"; sourceTree = "<group>"; };
 		6226177130D8009200E469B9 /* FeedUIIntegrationTests+LoaderSpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FeedUIIntegrationTests+LoaderSpy.swift"; sourceTree = "<group>"; };
-		6226177230D8009200E469B9 /* FeedUIIntegrationTests+Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FeedUIIntegrationTests+Localization.swift"; sourceTree = "<group>"; };
 		6226177330D8009200E469B9 /* ListViewController+TestHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ListViewController+TestHelpers.swift"; sourceTree = "<group>"; };
 		6226177430D8009200E469B9 /* HTTPClientStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClientStub.swift; sourceTree = "<group>"; };
 		6226177530D8009200E469B9 /* InMemoryFeedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InMemoryFeedStore.swift; sourceTree = "<group>"; };
@@ -156,7 +154,6 @@
 				6226176F30D8009200E469B9 /* FeedImageCell+TestHelpers.swift */,
 				6226177030D8009200E469B9 /* FeedUIIntegrationTests+Assertions.swift */,
 				6226177130D8009200E469B9 /* FeedUIIntegrationTests+LoaderSpy.swift */,
-				6226177230D8009200E469B9 /* FeedUIIntegrationTests+Localization.swift */,
 				6226177330D8009200E469B9 /* ListViewController+TestHelpers.swift */,
 				6226177430D8009200E469B9 /* HTTPClientStub.swift */,
 				6226177530D8009200E469B9 /* InMemoryFeedStore.swift */,
@@ -339,7 +336,6 @@
 				6226178430D8009200E469B9 /* FeedImageCell+TestHelpers.swift in Sources */,
 				6226178530D8009200E469B9 /* FeedUIIntegrationTests+Assertions.swift in Sources */,
 				6226178630D8009200E469B9 /* FeedUIIntegrationTests+LoaderSpy.swift in Sources */,
-				6226178730D8009200E469B9 /* FeedUIIntegrationTests+Localization.swift in Sources */,
 				6226178830D8009200E469B9 /* ListViewController+TestHelpers.swift in Sources */,
 				6226178930D8009200E469B9 /* HTTPClientStub.swift in Sources */,
 				6226178A30D8009200E469B9 /* InMemoryFeedStore.swift in Sources */,
