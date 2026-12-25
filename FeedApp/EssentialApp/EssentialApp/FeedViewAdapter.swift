@@ -24,7 +24,7 @@ final class FeedViewAdapter: ResourceView {
             
             let adapter = LoadResourcePresentationAdapter<Data, WeakRefVirtualProxy<FeedImageCellController>>(loader: { self.loader(model.url) })
             let view = FeedImageCellController(
-                model: FeedImagePresenter<FeedImageCellController, UIImage>.map(model),
+                model: FeedImagePresenter.map(model),
                 delegate: adapter
             )
             

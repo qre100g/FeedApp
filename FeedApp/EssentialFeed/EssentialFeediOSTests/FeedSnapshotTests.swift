@@ -97,7 +97,7 @@ final class FeedSnapshotTests: XCTestCase {
 private extension FeedViewController {
     func display(_ images: [ImageStub]) {
         let cellControllers = images.map { image in
-            let controller = FeedImageCellController(delegate: image)
+            let controller = FeedImageCellController(model: image.viewModel, delegate: image)
             image.controller = controller
             return controller
         }
@@ -108,21 +108,26 @@ private extension FeedViewController {
 
 private class ImageStub: FeedImageCellControllerDelegate {
     
-    private let viewModel: FeedImageViewModel<UIImage>
+    let viewModel: FeedImageViewModel
     weak var controller: FeedImageCellController?
+    let image: UIImage?
     
     init(description: String?, location: String, image: UIImage?) {
+        self.image = image
         viewModel = FeedImageViewModel(
             location: location,
-            description: description,
-            image: image,
-            isLoading: false,
-            shouldRetry: image == nil
+            description: description
         )
     }
     
     func didRequestImage() {
-        controller?.display(viewModel)
+        controller?.display(ResourceLoadingViewModel(isLoading: false))
+        if let image = image {
+            controller?.display(image)
+            controller?.display(.noError)
+        } else {
+            controller?.display(ResourceErrorViewModel(message: "any"))
+        }
     }
     
     func didCancelImageRequest() {}

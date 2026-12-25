@@ -13,14 +13,14 @@ public protocol FeedImageCellControllerDelegate {
     func didCancelImageRequest()
 }
 
-public final class FeedImageCellController: FeedImageView, ResourceView, ResourceLoadingView, ResourceErrorView {
+public final class FeedImageCellController: ResourceView, ResourceLoadingView, ResourceErrorView {
     public typealias ResourceViewModel = UIImage
 
     private var cell: FeedImageCell?
     private let delegate: FeedImageCellControllerDelegate
-    private let model: FeedImageViewModel<UIImage>
+    private let model: FeedImageViewModel
 
-    public init(model: FeedImageViewModel<UIImage>, delegate: FeedImageCellControllerDelegate) {
+    public init(model: FeedImageViewModel, delegate: FeedImageCellControllerDelegate) {
         self.model = model
         self.delegate = delegate
     }
@@ -45,9 +45,6 @@ public final class FeedImageCellController: FeedImageView, ResourceView, Resourc
     func cancel() {
         releaseCellForReuse()
         delegate.didCancelImageRequest()
-    }
-    
-    public func display(_ model: FeedImageViewModel<UIImage>) {
     }
     
     public func display(_ viewModel: ResourceLoadingViewModel) {
