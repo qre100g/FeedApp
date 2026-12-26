@@ -66,7 +66,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
     
     private func makeRemoteFeedLoaderWithFallback() -> AnyPublisher<[FeedImage], Error> {
-        let remoteURL = baseURL.appending(path: "/v1/feed")
+        let remoteURL = FeedEndpoint.get.url(baseURL: baseURL)
         return httpClient
             .getPublisher(for: remoteURL)
             .tryMap(FeedItemsMapper.map)
@@ -98,10 +98,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
     
     private func showComments(for image: FeedImage) {
-        let url = baseURL.appending(path: "/v1/image/\(image.id)/comments")
-        
-        NSLog("##$$ - Comments URL - \(url.absoluteString)")
-        
+        let url = ImageCommentsEndpoint.get(image.id).url(baseURL: baseURL)
         let comments = CommentsUIComposer.commentsComposedWith(commentsLoader: makeRemoteCommentsLoader(url: url))
         self.commentsController = comments
         
