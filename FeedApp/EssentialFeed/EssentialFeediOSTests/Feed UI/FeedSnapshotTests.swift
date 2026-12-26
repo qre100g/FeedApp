@@ -76,7 +76,7 @@ final class FeedSnapshotTests: XCTestCase {
 private extension ListViewController {
     func display(_ images: [ImageStub]) {
         let cellControllers = images.map { image in
-            let controller = FeedImageCellController(model: image.viewModel, delegate: image)
+            let controller = FeedImageCellController(model: image.viewModel, delegate: image, onSelection: {})
             image.controller = controller
             return CellController(id: UUID(), controller)
         }

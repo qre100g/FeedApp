@@ -53,7 +53,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func configureWindow() {
         let feedViewController = FeedUIComposer.feedComposedWith(
             feedLoader: makeRemoteFeedLoaderWithFallback,
-            imageLoader: makeFeedImageDataLoaderWithFallback
+            imageLoader: makeFeedImageDataLoaderWithFallback,
+            onSelection: { image in
+                
+            }
         )
         
         window?.rootViewController = UINavigationController(rootViewController: feedViewController)

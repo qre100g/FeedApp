@@ -13,12 +13,14 @@ final class FeedViewAdapter: ResourceView {
     
     private weak var controller: ListViewController?
     private let loader: (URL) -> FeedImageDataLoader.Publisher
+    private let onSelection: (FeedImage) -> Void
     
     private typealias ImageDataPresentationAdapter = LoadResourcePresentationAdapter<Data, WeakRefVirtualProxy<FeedImageCellController>>
     
-    init(controller: ListViewController?, loader: @escaping (URL) -> FeedImageDataLoader.Publisher) {
+    init(controller: ListViewController?, loader: @escaping (URL) -> FeedImageDataLoader.Publisher, onSelection: @escaping (FeedImage) -> Void) {
         self.controller = controller
         self.loader = loader
+        self.onSelection = onSelection
     }
     
     func display(_ viewModel: FeedViewModel) {
@@ -27,7 +29,8 @@ final class FeedViewAdapter: ResourceView {
             let adapter = ImageDataPresentationAdapter(loader: { self.loader(model.url) })
             let view = FeedImageCellController(
                 model: FeedImagePresenter.map(model),
-                delegate: adapter
+                delegate: adapter,
+                onSelection: {[weak self] in self?.onSelection(model)}
             )
             
             let presenter = LoadResourcePresenter<Data, WeakRefVirtualProxy<FeedImageCellController>>(

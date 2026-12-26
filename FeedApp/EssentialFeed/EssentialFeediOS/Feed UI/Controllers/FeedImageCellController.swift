@@ -20,10 +20,12 @@ public final class FeedImageCellController: NSObject, UITableViewDataSource, UIT
     private var cell: FeedImageCell?
     private let delegate: FeedImageCellControllerDelegate
     private let model: FeedImageViewModel
+    private let onSelection: () -> Void
 
-    public init(model: FeedImageViewModel, delegate: FeedImageCellControllerDelegate) {
+    public init(model: FeedImageViewModel, delegate: FeedImageCellControllerDelegate, onSelection: @escaping () -> Void) {
         self.model = model
         self.delegate = delegate
+        self.onSelection = onSelection
     }
     
     public func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -52,6 +54,10 @@ public final class FeedImageCellController: NSObject, UITableViewDataSource, UIT
     public func tableView(_ tableView: UITableView, didEndDisplaying cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         releaseCellForReuse()
         delegate.didCancelImageRequest()
+    }
+    
+    public func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        onSelection()
     }
     
     public func tableView(_ tableView: UITableView, cancelPrefetchingForRowsAt indexPaths: [IndexPath]) {

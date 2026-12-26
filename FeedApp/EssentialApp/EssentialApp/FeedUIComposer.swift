@@ -16,14 +16,15 @@ public enum FeedUIComposer {
     
     public static func feedComposedWith(
         feedLoader: @escaping () -> AnyPublisher<[FeedImage], Error>,
-        imageLoader: @escaping (URL) -> FeedImageDataLoader.Publisher
+        imageLoader: @escaping (URL) -> FeedImageDataLoader.Publisher,
+        onSelection: @escaping (FeedImage) -> Void
     ) -> ListViewController {
         let presentationAdapter = FeedPresentationAdapter(loader: feedLoader)
         
         let feedController = makeFeedViewController(presentationAdapter: presentationAdapter, title: FeedPresenter.title)
         
         let presenter = LoadResourcePresenter<[FeedImage], FeedViewAdapter>(
-            resourceView: FeedViewAdapter(controller: feedController, loader: imageLoader),
+            resourceView: FeedViewAdapter(controller: feedController, loader: imageLoader, onSelection: onSelection),
             loadingView: WeakRefVirtualProxy(feedController),
             errorView: WeakRefVirtualProxy(feedController),
             mapper: FeedPresenter.map
@@ -34,7 +35,7 @@ public enum FeedUIComposer {
     
     private static func makeFeedViewController(
         presentationAdapter: FeedPresentationAdapter,
-        title: String
+        title: String,
     ) -> ListViewController {
         let bundle = Bundle(for: ListViewController.self)
         let storyboard = UIStoryboard(name: "Feed", bundle: bundle)

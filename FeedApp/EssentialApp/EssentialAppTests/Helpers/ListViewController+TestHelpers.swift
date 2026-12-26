@@ -75,6 +75,12 @@ extension ListViewController {
         return feedImageView(at: index) as? FeedImageCell
     }
     
+    func simulateTapOnFeedImage(at index: Int = 0) {
+        let delegate = tableView.delegate
+        let index = IndexPath(row: index, section: feedImagesSection)
+        delegate?.tableView?(tableView, didSelectRowAt: index)
+    }
+    
     @discardableResult
     func simulateFeedImageViewNotVisible(at index: Int = 0) -> FeedImageCell? {
         let cell = simulateFeedImageViewVisible(at: index)
