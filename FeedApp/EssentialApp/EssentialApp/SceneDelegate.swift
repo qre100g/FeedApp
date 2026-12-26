@@ -32,6 +32,16 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         LocalFeedImageDataLoader(store: store)
     }()
     
+    private lazy var navigationController = UINavigationController(
+       rootViewController: FeedUIComposer.feedComposedWith(
+           feedLoader: makeRemoteFeedLoaderWithFallback,
+           imageLoader: makeFeedImageDataLoaderWithFallback,
+           onSelection: showComments))
+    
+    private lazy var baseURL = URL(string: "https://ile-api.essentialdeveloper.com/essential-feed")!
+    
+    var commentsController: ListViewController?
+    
     convenience init(httpClient: HTTPClient, store: FeedStore & FeedImageDataStore) {
         self.init()
         self.httpClient = httpClient
@@ -51,21 +61,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
     
     func configureWindow() {
-        let feedViewController = FeedUIComposer.feedComposedWith(
-            feedLoader: makeRemoteFeedLoaderWithFallback,
-            imageLoader: makeFeedImageDataLoaderWithFallback,
-            onSelection: { image in
-                
-            }
-        )
-        
-        window?.rootViewController = UINavigationController(rootViewController: feedViewController)
+        window?.rootViewController = navigationController
         window?.makeKeyAndVisible()
     }
     
     private func makeRemoteFeedLoaderWithFallback() -> AnyPublisher<[FeedImage], Error> {
-        let remoteURL = URL(string: "https://ile-api.essentialdeveloper.com/essential-feed/v1/feed")!
-        
+        let remoteURL = baseURL.appending(path: "/v1/feed")
         return httpClient
             .getPublisher(for: remoteURL)
             .tryMap(FeedItemsMapper.map)
@@ -85,6 +86,26 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             .getPublisher(for: url)
             .tryMap(FeedImageDataMapper.map)
             .eraseToAnyPublisher()
+    }
+    
+    private func makeRemoteCommentsLoader(url: URL) -> () -> AnyPublisher<[ImageComment], Error> {
+        return { [httpClient] in
+            return httpClient
+                .getPublisher(for: url)
+                .tryMap(ImageCommentsMapper.map)
+                .eraseToAnyPublisher()
+        }
+    }
+    
+    private func showComments(for image: FeedImage) {
+        let url = baseURL.appending(path: "/v1/image/\(image.id)/comments")
+        
+        NSLog("##$$ - Comments URL - \(url.absoluteString)")
+        
+        let comments = CommentsUIComposer.commentsComposedWith(commentsLoader: makeRemoteCommentsLoader(url: url))
+        self.commentsController = comments
+        
+        navigationController.pushViewController(comments, animated: true)
     }
 
 }

@@ -65,7 +65,7 @@ final class ImageCommentsMapperTests: XCTestCase {
             "id": id.uuidString,
             "message": message,
             "created_at": createdAt.isoString,
-            "user": [
+            "author": [
                 "username": username
             ]
         ]

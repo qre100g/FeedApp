@@ -21,14 +21,14 @@ public struct ImageCommentsMapper {
         let id: UUID
         let message: String
         let created_at: Date
-        let user: User
+        let author: Author
         
         var imageComment: ImageComment {
-            ImageComment(id: id, message: message, createdAt: created_at, username: user.username)
+            ImageComment(id: id, message: message, createdAt: created_at, username: author.username)
         }
     }
 
-    private struct User: Decodable {
+    private struct Author: Decodable {
         let username: String
     }
     

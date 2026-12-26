@@ -116,6 +116,11 @@ extension ListViewController {
         return ds?.tableView(tableView, cellForRowAt: indexPath)
     }
     
+    func commentMessage(at index: Int = 0) -> String? {
+        let cell = commentView(at: index) as? ImageCommentCell
+        return cell?.message
+    }
+    
     var commentsSection: Int {
         0
     }
