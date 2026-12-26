@@ -138,6 +138,26 @@ final class CommentsUIIntegrationTests: XCTestCase {
         wait(for: [exp], timeout: 1.0)
     }
     
+    func test_onSUTDeallocation_cancelsRequest() {
+        var sut: ListViewController?
+        var cancelledRequests: Int = 0
+        
+        autoreleasepool {
+            sut = CommentsUIComposer.commentsComposedWith {
+                PassthroughSubject<[ImageComment], Error>()
+                    .handleEvents(receiveCancel: { cancelledRequests += 1 })
+                    .eraseToAnyPublisher()
+            }
+            sut?.simulateViewAppearance()
+        }
+        
+        XCTAssertEqual(cancelledRequests, 0, "Expected cancelled requests is 0 got instead \(cancelledRequests)")
+        
+        sut = nil
+        
+        XCTAssertEqual(cancelledRequests, 1, "Expected cancelled requests is 1 got instead \(cancelledRequests)")
+    }
+    
     // MARK: - Helpers
     
     private func makeSUT(
@@ -145,7 +165,7 @@ final class CommentsUIIntegrationTests: XCTestCase {
         line: UInt = #line
     ) -> (sut: ListViewController, loader: CommentsLoaderSpy) {
         let loader = CommentsLoaderSpy()
-        let sut = CommentsUIComposer.feedComposedWith(commentsLoader: loader.loadPublisher)
+        let sut = CommentsUIComposer.commentsComposedWith(commentsLoader: loader.loadPublisher)
         trackMemoryLeaks(loader, file: file, line: line)
         trackMemoryLeaks(sut, file: file, line: line)
         return (sut, loader)
