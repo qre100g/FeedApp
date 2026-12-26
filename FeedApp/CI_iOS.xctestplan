@@ -37,7 +37,10 @@
       "skippedTests" : [
         "FeedSnapshotTests\/test_feedWithContent()",
         "FeedSnapshotTests\/test_feedWithErrorMessage()",
-        "FeedSnapshotTests\/test_feedWithFailedImageLoading()"
+        "FeedSnapshotTests\/test_feedWithFailedImageLoading()",
+        "ImageCommentsSnapshotTests\/test_listWithComments()",
+        "ListSnapshotTests\/test_emptyListView()",
+        "ListSnapshotTests\/test_listWithErrorMessage()"
       ],
       "target" : {
         "containerPath" : "container:..\/EssentialFeed\/EssentialFeed.xcodeproj",
